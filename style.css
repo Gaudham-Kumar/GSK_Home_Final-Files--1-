@@ -967,7 +967,7 @@ a.mobile-touch-value:hover {
 .services-video-caption {
   position: absolute;
   left: 22px;
-  bottom: 20px;
+  bottom: 90px;
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -1529,4 +1529,540 @@ a.footer-contact-value:hover {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, 0);
+}
+
+
+
+
+/* =====================================================
+   PREMIUM CARD INTERACTION
+   Service Cards + Testimonial Cards Only
+===================================================== */
+
+.service-card,
+.testimonial-card {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --lift-z: 0px;
+    --glow-x: 50%;
+    --glow-y: 50%;
+    --glow-opacity: 0;
+    --glow-color: rgba(244, 0, 8, 0.22);
+
+    position: relative;
+    isolation: isolate;
+    transform-style: preserve-3d;
+    transform:
+        perspective(1000px)
+        rotateX(var(--tilt-x))
+        rotateY(var(--tilt-y))
+        translateZ(var(--lift-z))
+        scale(var(--card-scale, 1));
+
+    will-change: transform;
+    backface-visibility: hidden;
+
+    transition:
+        box-shadow 0.45s ease,
+        scale 0.45s ease;
+}
+
+/* Featured red cards use a soft white highlight */
+.service-card.is-featured,
+.testimonial-card.is-featured {
+    --glow-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Cursor-following glow */
+.service-card::before,
+.testimonial-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background: radial-gradient(
+        circle at var(--glow-x) var(--glow-y),
+        var(--glow-color) 0%,
+        transparent 58%
+    );
+
+    opacity: var(--glow-opacity);
+    transition: opacity 0.25s ease;
+}
+
+/* Keep card content above the glow */
+.service-card > *,
+.testimonial-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Preserve the featured testimonial speech pointer */
+.testimonial-card.is-featured::after {
+    z-index: 2;
+}
+
+/* Hovered card */
+.service-card.is-pointer-active,
+.testimonial-card.is-pointer-active {
+    --lift-z: 18px;
+    --card-scale: 1.025;
+    --glow-opacity: 1;
+
+    box-shadow:
+        0 24px 45px rgba(0, 0, 0, 0.19),
+        0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Remove the old hover transform that conflicts with tilt */
+.service-card:hover {
+    transform:
+        perspective(1000px)
+        rotateX(var(--tilt-x))
+        rotateY(var(--tilt-y))
+        translateZ(var(--lift-z))
+        scale(var(--card-scale, 1));
+}
+
+/* Gentle floating animation */
+@keyframes premiumCardFloat {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -7px;
+    }
+}
+
+/* Slightly different timing makes the cards feel natural */
+.service-card,
+.testimonial-card {
+    animation: premiumCardFloat 4.2s ease-in-out infinite;
+}
+
+.service-card:nth-child(2),
+.testimonial-col:nth-child(2) .testimonial-card {
+    animation-delay: -1.4s;
+}
+
+.service-card:nth-child(3),
+.testimonial-col:nth-child(3) .testimonial-card {
+    animation-delay: -2.8s;
+}
+
+.service-card:nth-child(4) {
+    animation-delay: -2.1s;
+}
+
+/* Stop floating while the cursor is interacting */
+.service-card.is-pointer-active,
+.testimonial-card.is-pointer-active {
+    animation-play-state: paused;
+}
+
+/* Touch devices: no artificial tilt or floating */
+@media (hover: none), (pointer: coarse) {
+    .service-card,
+    .testimonial-card {
+        animation: none;
+        transform: none;
+        transition: none;
+        will-change: auto;
+    }
+
+    .service-card::before,
+    .testimonial-card::before {
+        display: none;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .service-card,
+    .testimonial-card {
+        animation: none !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .service-card::before,
+    .testimonial-card::before {
+        display: none;
+    }
+}
+
+
+
+
+/* =====================================================
+   VIDEO CARD — PREMIUM 3D INTERACTION
+   Preserve original position and dimensions
+===================================================== */
+
+/* Keep the existing top positioning */
+.services-video-link {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --lift-z: 0px;
+    --card-scale: 1;
+    --glow-x: 50%;
+    --glow-y: 50%;
+    --glow-opacity: 0;
+
+    position: relative;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    will-change: transform;
+
+    transform:
+        perspective(1100px)
+        rotateX(var(--tilt-x))
+        rotateY(var(--tilt-y))
+        translateZ(var(--lift-z))
+        scale(var(--card-scale));
+
+    animation: premiumCardFloat 4.2s ease-in-out infinite;
+
+    transition: box-shadow 0.4s ease;
+}
+
+/* Cursor-following glow */
+.services-video-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+
+    background: radial-gradient(
+        circle at var(--glow-x) var(--glow-y),
+        rgba(255, 255, 255, 0.25),
+        transparent 58%
+    );
+
+    opacity: var(--glow-opacity);
+    transition: opacity 0.25s ease;
+}
+
+/* Active hover */
+.services-video-link.is-pointer-active {
+    --lift-z: 18px;
+    --card-scale: 1.025;
+    --glow-opacity: 1;
+
+    animation-play-state: paused;
+
+    box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.38),
+        0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+/* Preserve image and caption layering */
+.services-video-img,
+.services-video-caption {
+    position: relative;
+    z-index: 1;
+}
+
+/* Keep the existing image zoom effect */
+.services-video-link:hover .services-video-img {
+    transform: scale(1.03);
+}
+
+/* Touch devices */
+@media (hover: none), (pointer: coarse) {
+    .services-video-link {
+        animation: none;
+        transform: none;
+        transition: none;
+    }
+
+    .services-video-link::before {
+        display: none;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .services-video-link {
+        animation: none !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .services-video-link::before {
+        display: none;
+    }
+}
+
+
+
+
+/* =====================================================
+   GSK SYNERGY — HOME HERO ANIMATIONS
+   Add at the VERY BOTTOM of responsive.css
+   Existing layout and dimensions are preserved.
+===================================================== */
+
+/* 1. BACKGROUND — SLOW CINEMATIC ZOOM */
+
+.hero-bg-img {
+    scale: 1;
+    transform-origin: center center;
+    animation: heroBackgroundZoom 18s ease-in-out infinite alternate;
+    will-change: scale;
+}
+
+@keyframes heroBackgroundZoom {
+    from {
+        scale: 1;
+    }
+
+    to {
+        scale: 1.055;
+    }
+}
+
+
+/* 2. RED PANEL — SMOOTH SLIDE FROM LEFT */
+
+.hero-overlay-card {
+    animation: heroPanelReveal 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
+}
+
+@keyframes heroPanelReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-65px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* 3. HEADING — DELAYED FADE AND SLIDE UP */
+
+.hero-title {
+    animation: heroHeadingReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+@keyframes heroHeadingReveal {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* 4. DESCRIPTION — STAGGERED REVEAL */
+
+.hero-description {
+    animation: heroDescriptionReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both;
+}
+
+@keyframes heroDescriptionReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* 5. NAVBAR — FIXED POSITION AND SMOOTH APPEARANCE */
+
+.hero-header.is-fixed-navbar {
+    position: fixed;
+    z-index: 1300;
+    box-sizing: border-box;
+    transition: top 0.35s ease;
+}
+
+/* Full-width background appears after scrolling */
+
+.hero-header.is-fixed-navbar::before {
+    content: "";
+    position: fixed;
+    top: -18px;
+    left: 50%;
+    width: 100vw;
+    height: calc(100% + 36px);
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 8px 25px rgba(15, 28, 65, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+    z-index: -1;
+}
+
+.hero-header.is-fixed-navbar.is-scrolled::before {
+    opacity: 1;
+}
+
+/* Keep the original navbar content above its background */
+
+.hero-header.is-fixed-navbar > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* 6. NAVBAR SOCIAL ICONS — SMOOTH HOVER */
+
+.hero-header .social-link {
+    transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.35s ease,
+        opacity 0.35s ease;
+}
+
+.hero-header .social-link:hover {
+    transform: translateY(-4px) scale(1.09);
+    filter: drop-shadow(0 5px 8px rgba(15, 28, 65, 0.22));
+    opacity: 1;
+}
+
+/* 7. WHATSAPP — GENTLE FLOATING EFFECT */
+
+.floating-whatsapp-rail .floating-rail-btn {
+    animation: whatsappGentleFloat 3.2s ease-in-out infinite;
+    will-change: translate;
+}
+
+@keyframes whatsappGentleFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -6px;
+    }
+}
+
+/* 8. ACCESSIBILITY — REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-bg-img,
+    .hero-overlay-card,
+    .hero-title,
+    .hero-description,
+    .floating-whatsapp-rail .floating-rail-btn {
+        animation: none !important;
+    }
+
+    .hero-header.is-fixed-navbar,
+    .hero-header.is-fixed-navbar::before,
+    .hero-header .social-link {
+        transition: none !important;
+    }
+}
+
+
+
+/* =====================================================
+   FIX 1 — NAVBAR BLUR ONLY BEHIND THE NAVBAR
+===================================================== */
+
+.hero-header.is-fixed-navbar {
+    position: fixed;
+    isolation: isolate;
+}
+
+/* Override the previous full-screen fixed background */
+
+.hero-header.is-fixed-navbar::before {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    width: 100vw;
+    height: calc(100% + 36px);
+
+    transform: translateX(-50%);
+
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 8px 25px rgba(15, 28, 65, 0.12);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.35s ease;
+    z-index: -1;
+}
+
+.hero-header.is-fixed-navbar.is-scrolled::before {
+    opacity: 1;
+}
+
+
+
+/* =====================================================
+   RIGHT-SIDE SOCIAL RAIL — FLOATING ANIMATION
+   Facebook + LinkedIn + Instagram
+===================================================== */
+
+.floating-right-socials .floating-rail-btn {
+    animation: rightSocialFloat 3s ease-in-out infinite;
+    will-change: translate;
+}
+
+/* Stagger the movement */
+
+.floating-right-socials .floating-rail-btn:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.floating-right-socials .floating-rail-btn:nth-child(2) {
+    animation-delay: 0.35s;
+}
+
+.floating-right-socials .floating-rail-btn:nth-child(3) {
+    animation-delay: 0.7s;
+}
+
+/* Gentle vertical floating */
+
+@keyframes rightSocialFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -7px;
+    }
+}
+
+/* Keep floating independent of the existing hover effect */
+
+.floating-right-socials .floating-rail-btn:hover {
+    animation-play-state: paused;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-right-socials .floating-rail-btn {
+        animation: none !important;
+    }
 }
