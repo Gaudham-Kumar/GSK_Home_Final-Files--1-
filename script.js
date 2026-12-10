@@ -90,35 +90,64 @@
 })();
 
 
-const scrollTopBtn = document.getElementById("scrollTopBtn");
-  const homeSection = document.getElementById("home");
 
-  function updateScrollTopVisibility() {
+/* =========================================
+   SCROLL TO TOP — HERO-BASED VISIBILITY
+========================================= */
+
+const scrollTopBtn = document.getElementById("scrollTopBtn");
+const homeSection = document.getElementById("home");
+
+function updateScrollTopVisibility() {
     if (!scrollTopBtn) return;
 
+    // If the hero section is unavailable, use page scroll.
     if (!homeSection) {
-      scrollTopBtn.classList.toggle("is-hidden", window.scrollY < 200);
-      return;
+        scrollTopBtn.classList.toggle(
+            "is-hidden",
+            window.scrollY <= 100
+        );
+        return;
     }
 
     const homeRect = homeSection.getBoundingClientRect();
-    const isPastHome = homeRect.bottom <= 80;
-    scrollTopBtn.classList.toggle("is-hidden", !isPastHome);
-  }
 
-  if (scrollTopBtn) {
+    // Show only after the entire hero has left the viewport.
+    const isPastHero = homeRect.bottom <= 0;
+
+    scrollTopBtn.classList.toggle("is-hidden", !isPastHero);
+}
+
+if (scrollTopBtn) {
+
     scrollTopBtn.addEventListener("click", () => {
-      if (homeSection) {
-        homeSection.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+        if (homeSection) {
+            homeSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        } else {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
     });
 
-    window.addEventListener("scroll", updateScrollTopVisibility, { passive: true });
-    window.addEventListener("resize", updateScrollTopVisibility, { passive: true });
+    window.addEventListener(
+        "scroll",
+        updateScrollTopVisibility,
+        { passive: true }
+    );
+
+    window.addEventListener(
+        "resize",
+        updateScrollTopVisibility,
+        { passive: true }
+    );
+
     updateScrollTopVisibility();
-  }
+}
 
 
 
@@ -424,4 +453,374 @@ const scrollTopBtn = document.getElementById("scrollTopBtn");
 
     });
 
+})();
+
+
+/* =====================================================
+   SERVICE & TESTIMONIAL CARDS — CLICK TO SET ACTIVE FEATURED STATE
+===================================================== */
+
+(() => {
+    const serviceCards = document.querySelectorAll(".service-card");
+
+    if (serviceCards.length) {
+        serviceCards.forEach((card) => {
+            card.addEventListener("click", (event) => {
+                if (event.target.closest("a.service-card-btn")) return;
+
+                serviceCards.forEach((item) => {
+                    item.classList.toggle("is-featured", item === card);
+                });
+            });
+        });
+    }
+})();
+
+
+/* =====================================================
+   TESTIMONIALS CAROUSEL — MIDDLE-ONLY ACTIVE LOOP,
+   AUTO-SCROLL (5-10s), PREV/NEXT & PAGINATION
+===================================================== */
+
+(() => {
+    const carousel = document.getElementById("testimonialsCarousel");
+    const track = document.getElementById("testimonialsTrack");
+    const prevBtn = document.getElementById("testimonialPrevBtn");
+    const nextBtn = document.getElementById("testimonialNextBtn");
+    const paginationContainer = document.getElementById("testimonialPagination");
+
+    if (!carousel || !track) return;
+
+    const cols = Array.from(track.querySelectorAll(".testimonial-col"));
+    const total = cols.length;
+    if (!total) return;
+
+    const rawInterval = Number(carousel.getAttribute("data-interval")) || 7000;
+    const autoScrollDelay = Math.min(10000, Math.max(5000, rawInterval));
+
+    let centerIndex = total > 1 ? 1 : 0;
+    let autoTimer = null;
+    const dots = [];
+
+    function renderLoop() {
+        const leftIndex = (centerIndex - 1 + total) % total;
+        const rightIndex = (centerIndex + 1) % total;
+        const visibleIndices = total >= 3
+            ? [leftIndex, centerIndex, rightIndex]
+            : cols.map((_, idx) => idx);
+
+        const fragment = document.createDocumentFragment();
+
+        visibleIndices.forEach((idx, slotPos) => {
+            const col = cols[idx];
+            const card = col.querySelector(".testimonial-card");
+            const isMiddleActive = slotPos === 1;
+
+            col.classList.toggle("is-featured", isMiddleActive);
+            if (card) {
+                card.classList.toggle("is-featured", isMiddleActive);
+            }
+
+            fragment.appendChild(col);
+        });
+
+        track.innerHTML = "";
+        track.appendChild(fragment);
+
+        dots.forEach((dot, idx) => {
+            const isSelected = idx === centerIndex;
+            dot.classList.toggle("is-active", isSelected);
+            dot.setAttribute("aria-selected", String(isSelected));
+        });
+    }
+
+    function goTo(index) {
+        centerIndex = ((index % total) + total) % total;
+        renderLoop();
+    }
+
+    function stopAutoScroll() {
+        if (autoTimer !== null) {
+            window.clearInterval(autoTimer);
+            autoTimer = null;
+        }
+    }
+
+    function startAutoScroll() {
+        stopAutoScroll();
+        if (total <= 1) return;
+
+        autoTimer = window.setInterval(() => {
+            goTo(centerIndex + 1);
+        }, autoScrollDelay);
+    }
+
+    if (paginationContainer) {
+        paginationContainer.innerHTML = "";
+        cols.forEach((_, idx) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "testimonial-dot";
+            dot.setAttribute("role", "tab");
+            dot.setAttribute("aria-label", `Go to testimonial ${idx + 1}`);
+            dot.setAttribute("aria-selected", String(idx === centerIndex));
+            dot.addEventListener("click", () => {
+                goTo(idx);
+                startAutoScroll();
+            });
+            paginationContainer.appendChild(dot);
+            dots.push(dot);
+        });
+    }
+
+    if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+            goTo(centerIndex - 1);
+            startAutoScroll();
+        });
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+            goTo(centerIndex + 1);
+            startAutoScroll();
+        });
+    }
+
+    carousel.addEventListener("pointerenter", stopAutoScroll);
+    carousel.addEventListener("pointerleave", startAutoScroll);
+
+    renderLoop();
+    startAutoScroll();
+})();
+
+
+/* =====================================================
+   CONTACT FORM POPUP & CONFIRMATION MESSAGE POPUP
+===================================================== */
+
+(() => {
+    const formBackdrop = document.getElementById("contactFormBackdrop");
+    const formDialog = document.getElementById("contactFormDialog");
+    const formCloseBtn = document.getElementById("contactFormClose");
+    const contactForm = document.getElementById("gskContactForm");
+
+    const nameInput = document.getElementById("contactName");
+    const numberInput = document.getElementById("contactNumber");
+    const emailInput = document.getElementById("contactEmail");
+    const dateInput = document.getElementById("contactDate");
+
+    const errorName = document.getElementById("errorName");
+    const errorNumber = document.getElementById("errorNumber");
+    const errorEmail = document.getElementById("errorEmail");
+    const errorDate = document.getElementById("errorDate");
+
+    const messageBackdrop = document.getElementById("contactMessageBackdrop");
+    const messageDialog = document.getElementById("contactMessageDialog");
+    const messageCloseBtn = document.getElementById("contactMessageClose");
+    const messageOkBtn = document.getElementById("contactMessageOkBtn");
+    const messageTitle = document.getElementById("contactMessageTitle");
+    const messageText = document.getElementById("contactMessageText");
+
+    if (!formBackdrop || !formDialog || !contactForm) return;
+
+    function clearErrors() {
+        [
+            [nameInput, errorName],
+            [numberInput, errorNumber],
+            [emailInput, errorEmail],
+            [dateInput, errorDate]
+        ].forEach(([input, errorEl]) => {
+            if (input) input.classList.remove("is-invalid");
+            if (errorEl) errorEl.textContent = "";
+        });
+    }
+
+    function setFieldError(input, errorEl, message) {
+        if (input) input.classList.add("is-invalid");
+        if (errorEl) errorEl.textContent = message;
+    }
+
+    function openFormPopup() {
+        clearErrors();
+        formBackdrop.classList.add("is-open");
+        formBackdrop.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        if (nameInput) {
+            window.setTimeout(() => nameInput.focus(), 60);
+        }
+    }
+
+    function closeFormPopup() {
+        formBackdrop.classList.remove("is-open");
+        formBackdrop.setAttribute("aria-hidden", "true");
+        if (!messageBackdrop || !messageBackdrop.classList.contains("is-open")) {
+            document.body.style.overflow = "";
+        }
+    }
+
+    function openMessagePopup(submittedName, submittedDate) {
+        if (messageTitle) {
+            messageTitle.textContent = "Thank You!";
+        }
+        if (messageText) {
+            messageText.textContent =
+                `Thank you, ${submittedName}. Your inquiry for ${submittedDate} has been submitted successfully.`;
+        }
+        if (messageBackdrop) {
+            messageBackdrop.classList.add("is-open");
+            messageBackdrop.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+        }
+    }
+
+    function closeMessagePopup() {
+        if (!messageBackdrop) return;
+        messageBackdrop.classList.remove("is-open");
+        messageBackdrop.setAttribute("aria-hidden", "true");
+        if (!formBackdrop.classList.contains("is-open")) {
+            document.body.style.overflow = "";
+        }
+    }
+
+    // Trigger links: Desktop navbar Contact Us, Mobile menu Contact Us,
+    // Footer Contact Us, and Footer Email link
+    const triggerSelectors = [
+        ".main-nav a[href='#contact']",
+        "#mobileNavDrawer a[href='#contact']",
+        ".site-footer a[href='#contact']",
+        ".site-footer a[href^='mailto:']"
+    ];
+
+    document.querySelectorAll(triggerSelectors.join(", ")).forEach((trigger) => {
+        trigger.addEventListener("click", (event) => {
+            event.preventDefault();
+            openFormPopup();
+        });
+    });
+
+    // Form popup closes ONLY when clicking its close button
+    if (formCloseBtn) {
+        formCloseBtn.addEventListener("click", closeFormPopup);
+    }
+
+    // Message popup closes via its close button, Done button, or clicking outside dialog
+    if (messageCloseBtn) {
+        messageCloseBtn.addEventListener("click", closeMessagePopup);
+    }
+
+    if (messageOkBtn) {
+        messageOkBtn.addEventListener("click", closeMessagePopup);
+    }
+
+    if (messageBackdrop && messageDialog) {
+        messageBackdrop.addEventListener("click", (event) => {
+            if (!messageDialog.contains(event.target)) {
+                closeMessagePopup();
+            }
+        });
+    }
+
+    function validateForm() {
+        clearErrors();
+        let isValid = true;
+        let firstInvalid = null;
+
+        const nameVal = nameInput ? nameInput.value.trim() : "";
+        const numberVal = numberInput ? numberInput.value.trim() : "";
+        const emailVal = emailInput ? emailInput.value.trim() : "";
+        const dateVal = dateInput ? dateInput.value.trim() : "";
+
+        // Name rules: required, at least 2 chars, letters/spaces/dots/hyphens only
+        if (!nameVal) {
+            setFieldError(nameInput, errorName, "Please fill in your name.");
+            isValid = false;
+            if (!firstInvalid) firstInvalid = nameInput;
+        } else if (!/^[A-Za-z][A-Za-z\s.'-]{1,79}$/.test(nameVal)) {
+            setFieldError(
+                nameInput,
+                errorName,
+                "Name must be at least 2 characters and contain only letters and spaces."
+            );
+            isValid = false;
+            if (!firstInvalid) firstInvalid = nameInput;
+        }
+
+        // Number rules: required, 7 to 15 digits (allowing +, spaces, dashes, parentheses)
+        const digitsOnly = numberVal.replace(/\D/g, "");
+        if (!numberVal) {
+            setFieldError(numberInput, errorNumber, "Please fill in your phone number.");
+            isValid = false;
+            if (!firstInvalid) firstInvalid = numberInput;
+        } else if (!/^[+]?[0-9\s\-()]{7,20}$/.test(numberVal) || digitsOnly.length < 7 || digitsOnly.length > 15) {
+            setFieldError(
+                numberInput,
+                errorNumber,
+                "Enter a valid phone number containing 7 to 15 digits."
+            );
+            isValid = false;
+            if (!firstInvalid) firstInvalid = numberInput;
+        }
+
+        // Email rules: required, valid email structure
+        if (!emailVal) {
+            setFieldError(emailInput, errorEmail, "Please fill in your email address.");
+            isValid = false;
+            if (!firstInvalid) firstInvalid = emailInput;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+            setFieldError(
+                emailInput,
+                errorEmail,
+                "Enter a valid email address (e.g. name@example.com)."
+            );
+            isValid = false;
+            if (!firstInvalid) firstInvalid = emailInput;
+        }
+
+        // Date rules: required, valid date format
+        if (!dateVal) {
+            setFieldError(dateInput, errorDate, "Please select a date.");
+            isValid = false;
+            if (!firstInvalid) firstInvalid = dateInput;
+        } else if (!/^\d{4}-\d{2}-\d{2}$/.test(dateVal) || Number.isNaN(Date.parse(dateVal))) {
+            setFieldError(dateInput, errorDate, "Please choose a valid date.");
+            isValid = false;
+            if (!firstInvalid) firstInvalid = dateInput;
+        }
+
+        if (!isValid && firstInvalid) {
+            firstInvalid.focus();
+        }
+
+        return { isValid, nameVal, dateVal };
+    }
+
+    // Live clear error when user types/changes a field
+    [
+        [nameInput, errorName],
+        [numberInput, errorNumber],
+        [emailInput, errorEmail],
+        [dateInput, errorDate]
+    ].forEach(([input, errorEl]) => {
+        if (!input) return;
+        input.addEventListener("input", () => {
+            input.classList.remove("is-invalid");
+            if (errorEl) errorEl.textContent = "";
+        });
+        input.addEventListener("change", () => {
+            input.classList.remove("is-invalid");
+            if (errorEl) errorEl.textContent = "";
+        });
+    });
+
+    contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const result = validateForm();
+        if (!result.isValid) return;
+
+        contactForm.reset();
+        clearErrors();
+        closeFormPopup();
+        openMessagePopup(result.nameVal, result.dateVal);
+    });
 })();

@@ -326,6 +326,10 @@
     font-size: 16px;
     line-height: 26px;
   }
+
+  .testimonials-viewport {
+    max-width: 748px; /* 2 slots on medium/tablet if needed */
+  }
 }
 
 /* =========================================
@@ -501,10 +505,15 @@
     gap: 32px;
   }
 
-  .testimonial-col,
-  .testimonial-col.is-featured {
-    width: 100%;
-    max-width: 520px;
+  .testimonials-viewport {
+    max-width: 360px;
+  }
+
+  .testimonials-section .testimonial-col,
+  .testimonials-section .testimonial-col.is-featured {
+    flex: 0 0 360px;
+    width: 360px;
+    max-width: 360px;
   }
 
   /* Footer Section */
@@ -679,7 +688,7 @@
 
   .services-video-caption {
     left: 14px;
-    bottom: 14px;
+    bottom: 54px;
     gap: 10px;
   }
 
@@ -711,9 +720,33 @@
     min-height: 190px;
   }
 
-  .testimonial-card.is-featured {
-    padding: 28px 22px;
-    min-height: 220px;
+
+  .testimonials-carousel {
+    gap: 8px;
+  }
+
+  .testimonials-viewport {
+    max-width: 270px;
+  }
+
+  .testimonials-section .testimonial-col,
+  .testimonials-section .testimonial-col.is-featured {
+    flex: 0 0 270px;
+    width: 270px;
+    max-width: 270px;
+  }
+
+  .testimonials-section .testimonial-card,
+  .testimonials-section .testimonial-card.is-featured {
+    min-height: 230px;
+    padding: 24px 18px 28px;
+  }
+
+  .testimonial-nav-btn {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
   }
 
   /* Footer Section */

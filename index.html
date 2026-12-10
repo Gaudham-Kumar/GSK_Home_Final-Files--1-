@@ -114,7 +114,7 @@
           data-tooltip="GSK Synergy"
           title="GSK Synergy"
         >
-          <img src="Images/SVGs/H_Logo.svg" alt="GSK Synergy — Save the Nature" class="mobile-drawer-logo" />
+          <img src="Images/SVGs/F_Logo.svg" alt="GSK Synergy — Save the Nature" class="mobile-drawer-logo" />
         </a>
         <button
           type="button"
@@ -419,59 +419,136 @@
       <div class="testimonials-container">
         <h2 class="testimonials-heading">What Our Clients Says</h2>
 
-        <div class="testimonials-grid">
-          <!-- Left Card -->
-          <div class="testimonial-col">
-            <div class="testimonial-card">
-              <span class="testimonial-quote" aria-hidden="true">&rdquo;</span>
-              <p class="testimonial-text">
-                Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam
-                nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam
-              </p>
-            </div>
+        <div class="testimonials-carousel" id="testimonialsCarousel" data-interval="7000">
+          <button
+            type="button"
+            class="testimonial-nav-btn is-prev"
+            id="testimonialPrevBtn"
+            aria-label="Previous testimonial"
+            title="Previous"
+          >
+            &lsaquo;
+          </button>
 
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">S</div>
-              <div class="testimonial-name">Sit Amet</div>
-              <div class="testimonial-role">Dolor</div>
+          <div class="testimonials-viewport">
+            <div class="testimonials-grid" id="testimonialsTrack">
+              <!-- Card 1 -->
+              <div class="testimonial-col" data-index="0">
+                <div class="testimonial-card">
+                  <span class="testimonial-quote" aria-hidden="true">&rdquo;</span>
+                  <p class="testimonial-text">
+                    Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam
+                    nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam
+                  </p>
+                </div>
+
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar">S</div>
+                  <div class="testimonial-name">Sit Amet</div>
+                  <div class="testimonial-role">Dolor</div>
+                </div>
+              </div>
+
+              <!-- Card 2 (Initial Middle Active Card) -->
+              <div class="testimonial-col is-featured" data-index="1">
+                <div class="testimonial-card is-featured">
+                  <span class="testimonial-quote" aria-hidden="true">&rdquo;</span>
+                  <p class="testimonial-text">
+                    Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam
+                    nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat
+                    volutpat. Ut wisi enim ad minim veniam.
+                  </p>
+                </div>
+
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar">L</div>
+                  <div class="testimonial-name">Lorem Ipsum</div>
+                  <div class="testimonial-role">Dolor</div>
+                </div>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="testimonial-col" data-index="2">
+                <div class="testimonial-card">
+                  <span class="testimonial-quote" aria-hidden="true">&rdquo;</span>
+                  <p class="testimonial-text">
+                    Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam
+                    nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam
+                  </p>
+                </div>
+
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar">A</div>
+                  <div class="testimonial-name">Amet Diem</div>
+                  <div class="testimonial-role">Dolor</div>
+                </div>
+              </div>
+
+              <!-- Card 4 (Added) -->
+              <div class="testimonial-col" data-index="3">
+                <div class="testimonial-card">
+                  <span class="testimonial-quote" aria-hidden="true">&rdquo;</span>
+                  <p class="testimonial-text">
+                    Reliable project execution and strong engineering coordination across
+                    regional solar and infrastructure energy deployments.
+                  </p>
+                </div>
+
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar">K</div>
+                  <div class="testimonial-name">Kenneth Tan</div>
+                  <div class="testimonial-role">Energy Director</div>
+                </div>
+              </div>
+
+              <!-- Card 5 (Added) -->
+              <div class="testimonial-col" data-index="4">
+                <div class="testimonial-card">
+                  <span class="testimonial-quote" aria-hidden="true">&rdquo;</span>
+                  <p class="testimonial-text">
+                    Dependable procurement, timely delivery, and practical field
+                    support on every milestone from planning through commissioning.
+                  </p>
+                </div>
+
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar">M</div>
+                  <div class="testimonial-name">Marie Okafor</div>
+                  <div class="testimonial-role">Project Lead</div>
+                </div>
+              </div>
+
+              <!-- Card 6 (Added) -->
+              <div class="testimonial-col" data-index="5">
+                <div class="testimonial-card">
+                  <span class="testimonial-quote" aria-hidden="true">&rdquo;</span>
+                  <p class="testimonial-text">
+                    Clear technical communication and steady leadership that kept our
+                    facility upgrades on schedule and within scope.
+                  </p>
+                </div>
+
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar">R</div>
+                  <div class="testimonial-name">Rajesh Nair</div>
+                  <div class="testimonial-role">Operations Head</div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- Center Featured Red Card -->
-          <div class="testimonial-col is-featured">
-            <div class="testimonial-card is-featured">
-              <span class="testimonial-quote" aria-hidden="true">&rdquo;</span>
-              <p class="testimonial-text">
-                Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam
-                nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat
-                volutpat. Ut wisi enim ad minim veniam.
-              </p>
-            </div>
-
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">L</div>
-              <div class="testimonial-name">Lorem Ipsum</div>
-              <div class="testimonial-role">Dolor</div>
-            </div>
-          </div>
-
-          <!-- Right Card -->
-          <div class="testimonial-col">
-            <div class="testimonial-card">
-              <span class="testimonial-quote" aria-hidden="true">&rdquo;</span>
-              <p class="testimonial-text">
-                Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam
-                nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam
-              </p>
-            </div>
-
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">A</div>
-              <div class="testimonial-name">Amet Diem</div>
-              <div class="testimonial-role">Dolor</div>
-            </div>
-          </div>
+          <button
+            type="button"
+            class="testimonial-nav-btn is-next"
+            id="testimonialNextBtn"
+            aria-label="Next testimonial"
+            title="Next"
+          >
+            &rsaquo;
+          </button>
         </div>
+
+        <div class="testimonial-pagination" id="testimonialPagination" role="tablist" aria-label="Testimonial slides"></div>
       </div>
     </section>
 
@@ -632,6 +709,127 @@
         />
       </svg>
     </button>
+
+    <!-- Contact Form Popup Modal (Closes ONLY via Close button) -->
+    <div
+      class="contact-popup-backdrop"
+      id="contactFormBackdrop"
+      aria-hidden="true"
+    >
+      <div
+        class="contact-popup-dialog"
+        id="contactFormDialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contactPopupTitle"
+      >
+        <button
+          type="button"
+          class="contact-popup-close"
+          id="contactFormClose"
+          aria-label="Close Contact Form"
+        >
+          &times;
+        </button>
+
+        <h2 class="contact-popup-heading" id="contactPopupTitle">Get in Touch</h2>
+        <p class="contact-popup-subheading">
+          Share your project details and preferred date, and our team will reach out shortly.
+        </p>
+
+        <form class="contact-popup-form" id="gskContactForm" novalidate>
+          <div class="contact-field-group">
+            <label for="contactName" class="contact-field-label">Name</label>
+            <input
+              type="text"
+              id="contactName"
+              name="name"
+              class="contact-field-input"
+              placeholder="Enter your full name"
+              autocomplete="name"
+            />
+            <span class="contact-field-error" id="errorName" role="alert"></span>
+          </div>
+
+          <div class="contact-field-group">
+            <label for="contactNumber" class="contact-field-label">Number</label>
+            <input
+              type="tel"
+              id="contactNumber"
+              name="number"
+              class="contact-field-input"
+              placeholder="Enter your phone number (e.g. +65 6327 1158)"
+              autocomplete="tel"
+            />
+            <span class="contact-field-error" id="errorNumber" role="alert"></span>
+          </div>
+
+          <div class="contact-field-group">
+            <label for="contactEmail" class="contact-field-label">Email</label>
+            <input
+              type="email"
+              id="contactEmail"
+              name="email"
+              class="contact-field-input"
+              placeholder="Enter your email address"
+              autocomplete="email"
+            />
+            <span class="contact-field-error" id="errorEmail" role="alert"></span>
+          </div>
+
+          <div class="contact-field-group">
+            <label for="contactDate" class="contact-field-label">Date</label>
+            <div class="contact-date-wrapper">
+              <input
+                type="date"
+                id="contactDate"
+                name="date"
+                class="contact-field-input contact-date-input"
+              />
+            </div>
+            <span class="contact-field-error" id="errorDate" role="alert"></span>
+          </div>
+
+          <button type="submit" class="contact-popup-submit" id="contactFormSubmit">
+            <span>Submit</span>
+            <span aria-hidden="true">&gt;</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Submission Message Popup (Closes via Close button OR clicking outside) -->
+    <div
+      class="contact-message-backdrop"
+      id="contactMessageBackdrop"
+      aria-hidden="true"
+    >
+      <div
+        class="contact-message-dialog"
+        id="contactMessageDialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contactMessageTitle"
+      >
+        <button
+          type="button"
+          class="contact-popup-close"
+          id="contactMessageClose"
+          aria-label="Close Message Popup"
+        >
+          &times;
+        </button>
+
+        <h3 class="contact-message-heading" id="contactMessageTitle">Request Submitted</h3>
+        <p class="contact-message-text" id="contactMessageText">
+          Thank you for contacting GSK Synergy. We have received your details and preferred date.
+        </p>
+        <button type="button" class="contact-message-ok-btn" id="contactMessageOkBtn">
+          Done
+        </button>
+      </div>
+    </div>
+    
   </div>
 
   <script src="script.js"></script>
