@@ -1029,3 +1029,35 @@
     margin-top: 18px;
   }
 }
+
+/* =====================================================
+   NAVBAR — EQUAL LEFT AND RIGHT BELOW FULL DESKTOP
+===================================================== */
+
+@media (max-width: 1519.98px) {
+  /* White background is centred on the navbar and spans the screen */
+  .hero-header.is-fixed-navbar::before {
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+  }
+
+  /* Remove the desktop nudge that made the left gap smaller */
+  .hero-header .brand-lockup {
+    margin-left: 0;
+  }
+}
+
+/* 1401px - 1519px: the 1520px desktop layout is wider than the screen,
+   so give the navbar its own equal side gaps.
+   !important is needed because script.js sets left and width inline. */
+@media (min-width: 1400.02px) and (max-width: 1519.98px) {
+  .hero-header.is-fixed-navbar {
+    left: 40px !important;
+    width: calc(100% - 80px) !important;
+  }
+
+  .hero-header .social-links {
+    left: 0;
+  }
+}
