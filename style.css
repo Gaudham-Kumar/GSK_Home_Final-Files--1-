@@ -1666,23 +1666,7 @@ a.footer-contact-value:hover {
 /* =====================================================
    REGISTERED MOTION VARIABLES (SMOOTH INTERPOLATION)
 ===================================================== */
-@property --idle-y {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
-@property --idle-tilt-x {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@property --idle-tilt-y {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
+/* --idle-y, --idle-tilt-x and --idle-tilt-y are registered in script.js */
 
 @keyframes cardIdleFloatTilt {
   0%, 100% {
@@ -2530,4 +2514,3 @@ a.footer-contact-value:hover {
   background-color: var(--color-red-primary);
   transform: translateY(-1px);
 }
-

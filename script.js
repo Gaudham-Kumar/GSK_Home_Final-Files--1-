@@ -855,3 +855,18 @@ if (scrollTopBtn) {
         openMessagePopup(result.nameVal, result.dateVal);
     });
 })();
+
+/* =====================================================
+   REGISTERED MOTION VARIABLES (SMOOTH INTERPOLATION)
+   Same as CSS @property, used by the idle float animation.
+===================================================== */
+
+if (window.CSS && CSS.registerProperty) {
+    [
+        ["--idle-y", "<length>", "0px"],
+        ["--idle-tilt-x", "<angle>", "0deg"],
+        ["--idle-tilt-y", "<angle>", "0deg"]
+    ].forEach(([name, syntax, initialValue]) => {
+        CSS.registerProperty({ name, syntax, inherits: false, initialValue });
+    });
+}
