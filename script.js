@@ -4,11 +4,22 @@
   const drawer = document.getElementById("mobileNavDrawer");
   const backdrop = document.getElementById("mobileNavBackdrop");
   const drawerLinks = drawer ? drawer.querySelectorAll("a[href^='#']") : [];
+  const desktopNavLinks = document.querySelectorAll(".main-nav a[href^='#']");
   const allNavItems = document.querySelectorAll(".main-nav .nav-item");
   const mobileNavItems = document.querySelectorAll(".mobile-nav-item");
 
+  const sectionIds = ["#home", "#about", "#services", "#contact"];
+  const trackedSections = sectionIds
+    .map((id) => document.querySelector(id))
+    .filter(Boolean);
+
+  let currentActiveHref = "#home";
+  let scrollLockHref = null;
+  let scrollLockTimer = null;
+
   function setActiveNavByHref(targetHref) {
     if (!targetHref || !targetHref.startsWith("#")) return;
+    currentActiveHref = targetHref;
 
     allNavItems.forEach((item) => {
       const link = item.querySelector("a[href]");
@@ -21,13 +32,73 @@
     });
   }
 
-  document.querySelectorAll(".main-nav a[href^='#']").forEach((link) => {
+  function lockActiveDuringScroll(targetHref) {
+    if (!targetHref || !targetHref.startsWith("#")) return;
+    setActiveNavByHref(targetHref);
+    scrollLockHref = targetHref;
+
+    if (scrollLockTimer !== null) {
+      window.clearTimeout(scrollLockTimer);
+    }
+
+    scrollLockTimer = window.setTimeout(() => {
+      scrollLockHref = null;
+      scrollLockTimer = null;
+      syncActiveNavWithScroll();
+    }, 850);
+  }
+
+  function syncActiveNavWithScroll() {
+    if (!trackedSections.length) return;
+    if (scrollLockHref) {
+      setActiveNavByHref(scrollLockHref);
+      return;
+    }
+
+    const header = document.querySelector(".hero-header");
+    const headerOffset = header ? header.getBoundingClientRect().height + 24 : 110;
+    const scrollMarker = window.scrollY + Math.min(220, Math.max(110, headerOffset));
+
+    // If scrolled to the very bottom of the page, activate the last tracked section (#contact)
+    const nearBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+    if (nearBottom) {
+      const lastSection = trackedSections[trackedSections.length - 1];
+      setActiveNavByHref(`#${lastSection.id}`);
+      return;
+    }
+
+    let activeSection = trackedSections[0];
+
+    for (const section of trackedSections) {
+      const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+      if (scrollMarker >= sectionTop) {
+        activeSection = section;
+      } else {
+        break;
+      }
+    }
+
+    const nextHref = `#${activeSection.id}`;
+    if (nextHref !== currentActiveHref) {
+      setActiveNavByHref(nextHref);
+    }
+  }
+
+  desktopNavLinks.forEach((link) => {
     link.addEventListener("click", () => {
-      setActiveNavByHref(link.getAttribute("href"));
+      lockActiveDuringScroll(link.getAttribute("href"));
     });
   });
 
-  if (!toggleBtn || !drawer || !backdrop) return;
+  window.addEventListener("scroll", syncActiveNavWithScroll, { passive: true });
+  window.addEventListener("resize", syncActiveNavWithScroll, { passive: true });
+  window.addEventListener("load", syncActiveNavWithScroll, { passive: true });
+
+  if (!toggleBtn || !drawer || !backdrop) {
+    syncActiveNavWithScroll();
+    return;
+  }
 
   function openMenu() {
     drawer.classList.add("is-open");
@@ -70,7 +141,7 @@
 
   drawerLinks.forEach((link) => {
     link.addEventListener("click", () => {
-      setActiveNavByHref(link.getAttribute("href"));
+      lockActiveDuringScroll(link.getAttribute("href"));
       closeMenu();
     });
   });
@@ -87,6 +158,8 @@
       closeMenu();
     }
   });
+
+  syncActiveNavWithScroll();
 })();
 
 
@@ -101,7 +174,6 @@ const homeSection = document.getElementById("home");
 function updateScrollTopVisibility() {
     if (!scrollTopBtn) return;
 
-    // If the hero section is unavailable, use page scroll.
     if (!homeSection) {
         scrollTopBtn.classList.toggle(
             "is-hidden",
@@ -111,8 +183,6 @@ function updateScrollTopVisibility() {
     }
 
     const homeRect = homeSection.getBoundingClientRect();
-
-    // Show only after the entire hero has left the viewport.
     const isPastHero = homeRect.bottom <= 0;
 
     scrollTopBtn.classList.toggle("is-hidden", !isPastHero);
@@ -335,8 +405,6 @@ if (scrollTopBtn) {
 
     if (!heroContainer) return;
 
-    /* Preserve the original navbar position */
-
     const originalRect = header.getBoundingClientRect();
 
     const placeholder = document.createElement("div");
@@ -357,15 +425,9 @@ if (scrollTopBtn) {
 
     header.parentNode.insertBefore(placeholder, header);
 
-
-    /* Move navbar outside the clipped hero section */
-
     document.body.appendChild(header);
 
     header.classList.add("is-fixed-navbar");
-
-
-    /* Keep placeholder height synchronized */
 
     function syncPlaceholderHeight() {
 
@@ -379,9 +441,6 @@ if (scrollTopBtn) {
 
     }
 
-
-    /* Calculate position from the ACTUAL container */
-
     function updateStickyNavbar() {
 
         syncPlaceholderHeight();
@@ -390,30 +449,15 @@ if (scrollTopBtn) {
 
         const isScrolled = window.scrollY > 40;
 
-
-        /* Exact original horizontal position */
-
         header.style.left = `${originalPosition.left}px`;
-
-
-        /* Automatically updated responsive width */
-
         header.style.width = `${originalPosition.width}px`;
-
-
-        /* Original position at top, sticky at scroll */
-
         header.style.top = isScrolled
             ? "0px"
             : `${originalPosition.top}px`;
 
-
         header.classList.toggle("is-scrolled", isScrolled);
 
     }
-
-
-    /* Smooth resize handling */
 
     let resizeFrame = null;
 
@@ -435,22 +479,13 @@ if (scrollTopBtn) {
 
     }
 
-
-    /* Scroll */
-
     window.addEventListener("scroll", updateStickyNavbar, {
         passive: true
     });
 
-
-    /* Browser zoom and viewport resizing */
-
     window.addEventListener("resize", handleResize, {
         passive: true
     });
-
-
-    /* Initial layout synchronization */
 
     requestAnimationFrame(() => {
 
@@ -688,8 +723,6 @@ if (scrollTopBtn) {
         }
     }
 
-    // Trigger links: Desktop navbar Contact Us, Mobile menu Contact Us,
-    // Footer Contact Us, and Footer Email link
     const triggerSelectors = [
         ".main-nav a[href='#contact']",
         "#mobileNavDrawer a[href='#contact']",
@@ -704,12 +737,10 @@ if (scrollTopBtn) {
         });
     });
 
-    // Form popup closes ONLY when clicking its close button
     if (formCloseBtn) {
         formCloseBtn.addEventListener("click", closeFormPopup);
     }
 
-    // Message popup closes via its close button, Done button, or clicking outside dialog
     if (messageCloseBtn) {
         messageCloseBtn.addEventListener("click", closeMessagePopup);
     }
@@ -736,7 +767,6 @@ if (scrollTopBtn) {
         const emailVal = emailInput ? emailInput.value.trim() : "";
         const dateVal = dateInput ? dateInput.value.trim() : "";
 
-        // Name rules: required, at least 2 chars, letters/spaces/dots/hyphens only
         if (!nameVal) {
             setFieldError(nameInput, errorName, "Please fill in your name.");
             isValid = false;
@@ -751,7 +781,6 @@ if (scrollTopBtn) {
             if (!firstInvalid) firstInvalid = nameInput;
         }
 
-        // Number rules: required, 7 to 15 digits (allowing +, spaces, dashes, parentheses)
         const digitsOnly = numberVal.replace(/\D/g, "");
         if (!numberVal) {
             setFieldError(numberInput, errorNumber, "Please fill in your phone number.");
@@ -767,7 +796,6 @@ if (scrollTopBtn) {
             if (!firstInvalid) firstInvalid = numberInput;
         }
 
-        // Email rules: required, valid email structure
         if (!emailVal) {
             setFieldError(emailInput, errorEmail, "Please fill in your email address.");
             isValid = false;
@@ -782,7 +810,6 @@ if (scrollTopBtn) {
             if (!firstInvalid) firstInvalid = emailInput;
         }
 
-        // Date rules: required, valid date format
         if (!dateVal) {
             setFieldError(dateInput, errorDate, "Please select a date.");
             isValid = false;
@@ -800,7 +827,6 @@ if (scrollTopBtn) {
         return { isValid, nameVal, dateVal };
     }
 
-    // Live clear error when user types/changes a field
     [
         [nameInput, errorName],
         [numberInput, errorNumber],
