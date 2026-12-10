@@ -130,7 +130,7 @@ const scrollTopBtn = document.getElementById("scrollTopBtn");
 
 (() => {
     const cards = document.querySelectorAll(
-    ".service-card, .testimonial-card, .services-video-link"
+        ".service-card, .testimonial-card, .services-video-link"
     );
 
     const finePointer = window.matchMedia(
@@ -146,73 +146,75 @@ const scrollTopBtn = document.getElementById("scrollTopBtn");
     }
 
     cards.forEach((card) => {
+        const isHeroCard =
+            card.classList.contains("service-card") ||
+            card.classList.contains("testimonial-card");
+
+        const activeLift = isHeroCard ? 12 : 14;
+        const activeScale = isHeroCard ? 1.015 : 1.018;
+        const maxTilt = isHeroCard ? 6.5 : 7.5;
 
         let targetX = 0;
         let targetY = 0;
-
         let currentX = 0;
         let currentY = 0;
 
+        let targetLift = 0;
+        let currentLift = 0;
+
+        let targetScale = 1;
+        let currentScale = 1;
+
         let targetGlowX = 50;
         let targetGlowY = 50;
-
         let currentGlowX = 50;
         let currentGlowY = 50;
 
         let animationFrame = null;
         let isHovering = false;
 
-        const smoothness = 0.16;
-
         function animateCard() {
+            const smoothness = isHovering ? 0.08 : 0.065;
 
             currentX += (targetX - currentX) * smoothness;
             currentY += (targetY - currentY) * smoothness;
+            currentLift += (targetLift - currentLift) * smoothness;
+            currentScale += (targetScale - currentScale) * smoothness;
 
-            currentGlowX +=
-                (targetGlowX - currentGlowX) * smoothness;
+            currentGlowX += (targetGlowX - currentGlowX) * smoothness;
+            currentGlowY += (targetGlowY - currentGlowY) * smoothness;
 
-            currentGlowY +=
-                (targetGlowY - currentGlowY) * smoothness;
+            card.style.setProperty("--tilt-x", `${currentX.toFixed(3)}deg`);
+            card.style.setProperty("--tilt-y", `${currentY.toFixed(3)}deg`);
+            card.style.setProperty("--lift-z", `${currentLift.toFixed(2)}px`);
+            card.style.setProperty("--card-scale", `${currentScale.toFixed(4)}`);
+            card.style.setProperty("--glow-x", `${currentGlowX.toFixed(2)}%`);
+            card.style.setProperty("--glow-y", `${currentGlowY.toFixed(2)}%`);
 
-            card.style.setProperty(
-                "--tilt-x",
-                `${currentX.toFixed(3)}deg`
-            );
+            const tiltDone =
+                Math.abs(targetX - currentX) < 0.008 &&
+                Math.abs(targetY - currentY) < 0.008;
+            const motionDone =
+                Math.abs(targetLift - currentLift) < 0.05 &&
+                Math.abs(targetScale - currentScale) < 0.0005;
+            const glowDone =
+                Math.abs(targetGlowX - currentGlowX) < 0.04 &&
+                Math.abs(targetGlowY - currentGlowY) < 0.04;
 
-            card.style.setProperty(
-                "--tilt-y",
-                `${currentY.toFixed(3)}deg`
-            );
-
-            card.style.setProperty(
-                "--glow-x",
-                `${currentGlowX.toFixed(2)}%`
-            );
-
-            card.style.setProperty(
-                "--glow-y",
-                `${currentGlowY.toFixed(2)}%`
-            );
-
-            const tiltFinished =
-                Math.abs(targetX - currentX) < 0.015 &&
-                Math.abs(targetY - currentY) < 0.015;
-
-            const glowFinished =
-                Math.abs(targetGlowX - currentGlowX) < 0.05 &&
-                Math.abs(targetGlowY - currentGlowY) < 0.05;
-
-            if (!tiltFinished || !glowFinished) {
+            if (!tiltDone || !motionDone || !glowDone) {
                 animationFrame = requestAnimationFrame(animateCard);
             } else {
                 currentX = targetX;
                 currentY = targetY;
+                currentLift = targetLift;
+                currentScale = targetScale;
                 currentGlowX = targetGlowX;
                 currentGlowY = targetGlowY;
 
                 card.style.setProperty("--tilt-x", `${currentX}deg`);
                 card.style.setProperty("--tilt-y", `${currentY}deg`);
+                card.style.setProperty("--lift-z", `${currentLift}px`);
+                card.style.setProperty("--card-scale", `${currentScale}`);
                 card.style.setProperty("--glow-x", `${currentGlowX}%`);
                 card.style.setProperty("--glow-y", `${currentGlowY}%`);
 
@@ -226,38 +228,15 @@ const scrollTopBtn = document.getElementById("scrollTopBtn");
             }
         }
 
-        card.addEventListener("pointerenter", (event) => {
-            if (event.pointerType !== "mouse") return;
-
-            isHovering = true;
-            card.classList.add("is-pointer-active");
-
-            updateCardPosition(event);
-        });
-
         function updateCardPosition(event) {
             const rect = card.getBoundingClientRect();
-
             if (!rect.width || !rect.height) return;
-
-            /*
-              Cursor position across the entire card:
-              Left = -1, Centre = 0, Right = 1
-              Top = -1, Centre = 0, Bottom = 1
-            */
 
             const x = (event.clientX - rect.left) / rect.width;
             const y = (event.clientY - rect.top) / rect.height;
 
             const normalizedX = Math.max(-1, Math.min(1, (x - 0.5) * 2));
             const normalizedY = Math.max(-1, Math.min(1, (y - 0.5) * 2));
-
-            /*
-              Both axes work independently.
-              This ensures all four corners respond.
-            */
-
-            const maxTilt = 10;
 
             targetX = -normalizedY * maxTilt;
             targetY = normalizedX * maxTilt;
@@ -267,6 +246,17 @@ const scrollTopBtn = document.getElementById("scrollTopBtn");
 
             startAnimation();
         }
+
+        card.addEventListener("pointerenter", (event) => {
+            if (event.pointerType !== "mouse") return;
+
+            isHovering = true;
+            targetLift = activeLift;
+            targetScale = activeScale;
+            card.classList.add("is-pointer-active");
+
+            updateCardPosition(event);
+        });
 
         card.addEventListener("pointermove", (event) => {
             if (event.pointerType !== "mouse" || !isHovering) return;
@@ -278,94 +268,160 @@ const scrollTopBtn = document.getElementById("scrollTopBtn");
             if (event.pointerType !== "mouse") return;
 
             isHovering = false;
-
             card.classList.remove("is-pointer-active");
 
             targetX = 0;
             targetY = 0;
-
+            targetLift = 0;
+            targetScale = 1;
             targetGlowX = 50;
             targetGlowY = 50;
 
             startAnimation();
         });
-
     });
-
 })();
 
 
 
 /* =====================================================
-   GSK SYNERGY — STICKY NAVBAR
-   Preserves original navbar position and layout.
+   GSK SYNERGY — RESPONSIVE STICKY NAVBAR
+   Keeps navbar aligned with its original container.
+   Automatically updates dimensions on browser zoom
+   and viewport resizing.
 ===================================================== */
 
 (() => {
+
     const header = document.querySelector(".hero-header");
 
     if (!header) return;
 
-    // Preserve the navbar's original location in the layout.
+    const heroContainer = header.closest(".hero-container");
+
+    if (!heroContainer) return;
+
+    /* Preserve the original navbar position */
+
     const originalRect = header.getBoundingClientRect();
 
     const placeholder = document.createElement("div");
 
     placeholder.className = "hero-header-placeholder";
+
     placeholder.setAttribute("aria-hidden", "true");
 
-    placeholder.style.width = `${originalRect.width}px`;
-    placeholder.style.height = `${originalRect.height}px`;
-    placeholder.style.flex = "0 0 auto";
-    placeholder.style.visibility = "hidden";
-    placeholder.style.pointerEvents = "none";
+    Object.assign(placeholder.style, {
+        display: "block",
+        width: "auto",
+        height: `${originalRect.height}px`,
+        flex: "0 0 auto",
+        alignSelf: "stretch",
+        visibility: "hidden",
+        pointerEvents: "none"
+    });
 
     header.parentNode.insertBefore(placeholder, header);
 
-    // Move the existing navbar outside the clipped hero container.
+
+    /* Move navbar outside the clipped hero section */
+
     document.body.appendChild(header);
 
     header.classList.add("is-fixed-navbar");
 
+
+    /* Keep placeholder height synchronized */
+
+    function syncPlaceholderHeight() {
+
+        const headerHeight = header.getBoundingClientRect().height;
+
+        if (headerHeight > 0) {
+
+            placeholder.style.height = `${headerHeight}px`;
+
+        }
+
+    }
+
+
+    /* Calculate position from the ACTUAL container */
+
     function updateStickyNavbar() {
-        const rect = placeholder.getBoundingClientRect();
+
+        syncPlaceholderHeight();
+
+        const originalPosition = placeholder.getBoundingClientRect();
+
         const isScrolled = window.scrollY > 40;
 
-        // Preserve the original horizontal position and width.
-        header.style.left = `${rect.left}px`;
-        header.style.width = `${rect.width}px`;
 
-        // At the top, retain the original navbar top position.
-        // After scrolling, keep it at the top of the viewport.
-        header.style.top = isScrolled ? "0px" : `${rect.top}px`;
+        /* Exact original horizontal position */
+
+        header.style.left = `${originalPosition.left}px`;
+
+
+        /* Automatically updated responsive width */
+
+        header.style.width = `${originalPosition.width}px`;
+
+
+        /* Original position at top, sticky at scroll */
+
+        header.style.top = isScrolled
+            ? "0px"
+            : `${originalPosition.top}px`;
+
 
         header.classList.toggle("is-scrolled", isScrolled);
+
     }
+
+
+    /* Smooth resize handling */
 
     let resizeFrame = null;
 
-    
-function handleResize() {
-    requestAnimationFrame(() => {
-        const rect = placeholder.getBoundingClientRect();
+    function handleResize() {
 
-        header.style.left = `${rect.left}px`;
-        header.style.width = `${rect.width}px`;
+        if (resizeFrame) {
+
+            cancelAnimationFrame(resizeFrame);
+
+        }
+
+        resizeFrame = requestAnimationFrame(() => {
+
+            updateStickyNavbar();
+
+            resizeFrame = null;
+
+        });
+
+    }
+
+
+    /* Scroll */
+
+    window.addEventListener("scroll", updateStickyNavbar, {
+        passive: true
+    });
+
+
+    /* Browser zoom and viewport resizing */
+
+    window.addEventListener("resize", handleResize, {
+        passive: true
+    });
+
+
+    /* Initial layout synchronization */
+
+    requestAnimationFrame(() => {
 
         updateStickyNavbar();
+
     });
-}
-
-window.addEventListener("scroll", updateStickyNavbar, {
-    passive: true
-});
-
-window.addEventListener("resize", handleResize, {
-    passive: true
-});
-
-
-    // Wait for the page layout to settle.
-    requestAnimationFrame(updateStickyNavbar);
 
 })();

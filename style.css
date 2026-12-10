@@ -49,17 +49,27 @@ body {
 }
 
 /* Entire image visible with zero top/bottom/side cropping */
+
+/* HERO BACKGROUND IMAGE — CENTERED AND RESPONSIVE */
+
 .hero-bg-img {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: var(--container-width);
-  max-width: none;
-  height: var(--hero-height);
-  object-fit: fill;
-  display: block;
-  z-index: 0;
+    position: absolute;
+    top: 0;
+    left: 50%;
+
+    width: min(100%, var(--container-width));
+    max-width: none;
+
+    height: var(--hero-height);
+
+    transform: translateX(-50%);
+    transform-origin: center center;
+
+    object-fit: fill;
+    object-position: center center;
+
+    display: block;
+    z-index: 0;
 }
 
 /* 1520px x 730px stage container */
@@ -1473,6 +1483,18 @@ a.footer-contact-value:hover {
   border-color: var(--color-red-primary);
 }
 
+.floating-rail-btn.is-scroll-top .scroll-top-svg {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floating-rail-btn.is-scroll-top:hover .scroll-top-svg {
+  transform: translateY(-3px);
+}
+
+.floating-rail-btn.is-scroll-top:active {
+  transform: scale(0.95);
+}
+
 .scroll-top-svg {
   width: 25px;
   height: 25px;
@@ -1532,11 +1554,8 @@ a.footer-contact-value:hover {
 }
 
 
-
-
 /* =====================================================
-   PREMIUM CARD INTERACTION
-   Service Cards + Testimonial Cards Only
+   SMOOTH ENTER & LEAVE FOR SERVICE + TESTIMONIAL CARDS
 ===================================================== */
 
 .service-card,
@@ -1544,36 +1563,33 @@ a.footer-contact-value:hover {
     --tilt-x: 0deg;
     --tilt-y: 0deg;
     --lift-z: 0px;
+    --card-scale: 1;
     --glow-x: 50%;
     --glow-y: 50%;
     --glow-opacity: 0;
-    --glow-color: rgba(244, 0, 8, 0.22);
+    --glow-color: rgba(244, 0, 8, 0.16);
 
     position: relative;
     isolation: isolate;
     transform-style: preserve-3d;
     transform:
-        perspective(1000px)
+        perspective(1150px)
         rotateX(var(--tilt-x))
         rotateY(var(--tilt-y))
         translateZ(var(--lift-z))
-        scale(var(--card-scale, 1));
-
+        scale(var(--card-scale));
     will-change: transform;
     backface-visibility: hidden;
 
-    transition:
-        box-shadow 0.45s ease,
-        scale 0.45s ease;
+    /* Let JS drive smooth transform interpolation without lag/snapping */
+    transition: box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Featured red cards use a soft white highlight */
 .service-card.is-featured,
 .testimonial-card.is-featured {
-    --glow-color: rgba(255, 255, 255, 0.25);
+    --glow-color: rgba(255, 255, 255, 0.22);
 }
 
-/* Cursor-following glow */
 .service-card::before,
 .testimonial-card::before {
     content: "";
@@ -1581,121 +1597,35 @@ a.footer-contact-value:hover {
     inset: 0;
     z-index: 0;
     pointer-events: none;
-
     background: radial-gradient(
         circle at var(--glow-x) var(--glow-y),
         var(--glow-color) 0%,
-        transparent 58%
+        transparent 62%
     );
-
     opacity: var(--glow-opacity);
-    transition: opacity 0.25s ease;
+    transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Keep card content above the glow */
-.service-card > *,
-.testimonial-card > * {
-    position: relative;
-    z-index: 1;
-}
-
-/* Preserve the featured testimonial speech pointer */
-.testimonial-card.is-featured::after {
-    z-index: 2;
-}
-
-/* Hovered card */
 .service-card.is-pointer-active,
 .testimonial-card.is-pointer-active {
-    --lift-z: 18px;
-    --card-scale: 1.025;
     --glow-opacity: 1;
-
+    animation-play-state: paused;
     box-shadow:
-        0 24px 45px rgba(0, 0, 0, 0.19),
-        0 8px 18px rgba(0, 0, 0, 0.08);
+        0 20px 38px rgba(0, 0, 0, 0.16),
+        0 6px 14px rgba(0, 0, 0, 0.06);
 }
 
-/* Remove the old hover transform that conflicts with tilt */
-.service-card:hover {
+.service-card:hover,
+.service-card.is-pointer-active,
+.testimonial-card:hover,
+.testimonial-card.is-pointer-active {
     transform:
-        perspective(1000px)
+        perspective(1150px)
         rotateX(var(--tilt-x))
         rotateY(var(--tilt-y))
         translateZ(var(--lift-z))
-        scale(var(--card-scale, 1));
+        scale(var(--card-scale));
 }
-
-/* Gentle floating animation */
-@keyframes premiumCardFloat {
-    0%,
-    100% {
-        translate: 0 0;
-    }
-
-    50% {
-        translate: 0 -7px;
-    }
-}
-
-/* Slightly different timing makes the cards feel natural */
-.service-card,
-.testimonial-card {
-    animation: premiumCardFloat 4.2s ease-in-out infinite;
-}
-
-.service-card:nth-child(2),
-.testimonial-col:nth-child(2) .testimonial-card {
-    animation-delay: -1.4s;
-}
-
-.service-card:nth-child(3),
-.testimonial-col:nth-child(3) .testimonial-card {
-    animation-delay: -2.8s;
-}
-
-.service-card:nth-child(4) {
-    animation-delay: -2.1s;
-}
-
-/* Stop floating while the cursor is interacting */
-.service-card.is-pointer-active,
-.testimonial-card.is-pointer-active {
-    animation-play-state: paused;
-}
-
-/* Touch devices: no artificial tilt or floating */
-@media (hover: none), (pointer: coarse) {
-    .service-card,
-    .testimonial-card {
-        animation: none;
-        transform: none;
-        transition: none;
-        will-change: auto;
-    }
-
-    .service-card::before,
-    .testimonial-card::before {
-        display: none;
-    }
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-    .service-card,
-    .testimonial-card {
-        animation: none !important;
-        transform: none !important;
-        transition: none !important;
-    }
-
-    .service-card::before,
-    .testimonial-card::before {
-        display: none;
-    }
-}
-
-
 
 
 /* =====================================================
@@ -1719,15 +1649,17 @@ a.footer-contact-value:hover {
     will-change: transform;
 
     transform:
-        perspective(1100px)
+        perspective(1150px)
         rotateX(var(--tilt-x))
         rotateY(var(--tilt-y))
         translateZ(var(--lift-z))
         scale(var(--card-scale));
 
-    animation: premiumCardFloat 4.2s ease-in-out infinite;
+    animation: premiumCardFloat 4.6s ease-in-out infinite;
 
-    transition: box-shadow 0.4s ease;
+    transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Cursor-following glow */
@@ -1740,25 +1672,25 @@ a.footer-contact-value:hover {
 
     background: radial-gradient(
         circle at var(--glow-x) var(--glow-y),
-        rgba(255, 255, 255, 0.25),
-        transparent 58%
+        rgba(255, 255, 255, 0.22),
+        transparent 62%
     );
 
     opacity: var(--glow-opacity);
-    transition: opacity 0.25s ease;
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Active hover */
 .services-video-link.is-pointer-active {
-    --lift-z: 18px;
-    --card-scale: 1.025;
+    --lift-z: 14px;
+    --card-scale: 1.018;
     --glow-opacity: 1;
 
     animation-play-state: paused;
 
     box-shadow:
-        0 25px 50px rgba(0, 0, 0, 0.38),
-        0 8px 20px rgba(0, 0, 0, 0.16);
+        0 22px 42px rgba(0, 0, 0, 0.32),
+        0 8px 18px rgba(0, 0, 0, 0.14);
 }
 
 /* Preserve image and caption layering */
@@ -1768,7 +1700,11 @@ a.footer-contact-value:hover {
     z-index: 1;
 }
 
-/* Keep the existing image zoom effect */
+/* Smooth image zoom effect */
+.services-video-img {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .services-video-link:hover .services-video-img {
     transform: scale(1.03);
 }
@@ -1800,11 +1736,8 @@ a.footer-contact-value:hover {
 }
 
 
-
-
 /* =====================================================
    GSK SYNERGY — HOME HERO ANIMATIONS
-   Add at the VERY BOTTOM of responsive.css
    Existing layout and dimensions are preserved.
 ===================================================== */
 
@@ -1891,6 +1824,7 @@ a.footer-contact-value:hover {
 .hero-header.is-fixed-navbar {
     position: fixed;
     z-index: 1300;
+    isolation: isolate;
     box-sizing: border-box;
     transition: top 0.35s ease;
 }
@@ -1899,12 +1833,11 @@ a.footer-contact-value:hover {
 
 .hero-header.is-fixed-navbar::before {
     content: "";
-    position: fixed;
+    position: absolute;
     top: -18px;
-    left: 50%;
-    width: 100vw;
+    left: -3.1%;
+    width: min(100vw, var(--container-width));
     height: calc(100% + 36px);
-    transform: translateX(-50%);
     background: rgba(255, 255, 255, 0.96);
     box-shadow: 0 8px 25px rgba(15, 28, 65, 0.12);
     backdrop-filter: blur(12px);
@@ -1978,43 +1911,6 @@ a.footer-contact-value:hover {
 
 
 
-/* =====================================================
-   FIX 1 — NAVBAR BLUR ONLY BEHIND THE NAVBAR
-===================================================== */
-
-.hero-header.is-fixed-navbar {
-    position: fixed;
-    isolation: isolate;
-}
-
-/* Override the previous full-screen fixed background */
-
-.hero-header.is-fixed-navbar::before {
-    position: absolute;
-    top: -18px;
-    left: 50%;
-    width: 100vw;
-    height: calc(100% + 36px);
-
-    transform: translateX(-50%);
-
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 8px 25px rgba(15, 28, 65, 0.12);
-
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-
-    opacity: 0;
-    pointer-events: none;
-
-    transition: opacity 0.35s ease;
-    z-index: -1;
-}
-
-.hero-header.is-fixed-navbar.is-scrolled::before {
-    opacity: 1;
-}
-
 
 
 /* =====================================================
@@ -2065,4 +1961,119 @@ a.footer-contact-value:hover {
     .floating-right-socials .floating-rail-btn {
         animation: none !important;
     }
+}
+
+
+/* =====================================================
+   UNIFIED BUTTON ANIMATION — SHEEN + MICRO-LIFT + NUDGE
+===================================================== */
+
+.about-btn,
+.services-outline-btn,
+.service-card-btn,
+.services-white-btn,
+.floating-rail-btn.is-scroll-top {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease;
+}
+
+/* Diagonal sheen sweep */
+.about-btn::before,
+.services-outline-btn::before,
+.service-card-btn::before,
+.services-white-btn::before,
+.floating-rail-btn.is-scroll-top::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 80%
+  );
+  transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.about-btn:hover::before,
+.services-outline-btn:hover::before,
+.service-card-btn:hover::before,
+.services-white-btn:hover::before,
+.floating-rail-btn.is-scroll-top:hover::before {
+  left: 135%;
+}
+
+/* Hover lift & shadow */
+.about-btn:hover,
+.services-outline-btn:hover,
+.service-card-btn:hover,
+.services-white-btn:hover,
+.floating-rail-btn.is-scroll-top:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(14, 35, 92, 0.2);
+}
+
+/* Arrow / icon micro-nudge */
+.about-btn .about-btn-arrow,
+.services-outline-btn > span:last-child,
+.service-card-btn > span:last-child,
+.services-white-btn > span:last-child {
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-btn:hover .about-btn-arrow,
+.services-outline-btn:hover > span:last-child,
+.service-card-btn:hover > span:last-child,
+.services-white-btn:hover > span:last-child {
+  transform: translateX(4px);
+}
+
+.floating-rail-btn.is-scroll-top .scroll-top-svg {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floating-rail-btn.is-scroll-top:hover .scroll-top-svg {
+  transform: translateY(-3px);
+}
+
+/* Press feedback */
+.about-btn:active,
+.services-outline-btn:active,
+.service-card-btn:active,
+.services-white-btn:active,
+.floating-rail-btn.is-scroll-top:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 3px 8px rgba(14, 35, 92, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-btn,
+  .services-outline-btn,
+  .service-card-btn,
+  .services-white-btn,
+  .floating-rail-btn.is-scroll-top,
+  .about-btn::before,
+  .services-outline-btn::before,
+  .service-card-btn::before,
+  .services-white-btn::before,
+  .floating-rail-btn.is-scroll-top::before,
+  .about-btn .about-btn-arrow,
+  .services-outline-btn > span:last-child,
+  .service-card-btn > span:last-child,
+  .services-white-btn > span:last-child,
+  .floating-rail-btn.is-scroll-top .scroll-top-svg {
+    transition: none !important;
+    animation: none !important;
+  }
 }

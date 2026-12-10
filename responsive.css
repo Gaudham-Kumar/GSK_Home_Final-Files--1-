@@ -104,14 +104,20 @@
     max-width: 1320px;
   }
 
-  .hero-bg-img,
-  .services-bg-img,
-  .footer-bg-img {
+  /* Hero image keeps its centered positioning at every width */
+.hero-bg-img {
+    object-fit: cover;
+    object-position: center center;
+}
+
+/* Keep existing responsive behavior for other background images */
+.services-bg-img,
+.footer-bg-img {
     width: 100%;
     max-width: 100%;
     left: 0;
     transform: none;
-  }
+}
 
   .hero-overlay-card {
     top: 60px;
