@@ -155,6 +155,7 @@ if (scrollTopBtn) {
 /* =====================================================
    PREMIUM 3D CARD TILT
    Smooth movement + all four corners + cursor glow
+   No spring bounce (critically damped / smooth lerp)
 ===================================================== */
 
 (() => {
@@ -174,7 +175,7 @@ if (scrollTopBtn) {
         return;
     }
 
-    cards.forEach((card) => {
+    cards.forEach((card, index) => {
         const isHeroCard =
             card.classList.contains("service-card") ||
             card.classList.contains("testimonial-card");
@@ -182,6 +183,8 @@ if (scrollTopBtn) {
         const activeLift = isHeroCard ? 12 : 14;
         const activeScale = isHeroCard ? 1.015 : 1.018;
         const maxTilt = isHeroCard ? 6.5 : 7.5;
+
+        card.style.animationDelay = `${(index * 0.25) % 2.5}s`;
 
         let targetX = 0;
         let targetY = 0;
@@ -203,15 +206,16 @@ if (scrollTopBtn) {
         let isHovering = false;
 
         function animateCard() {
-            const smoothness = isHovering ? 0.08 : 0.065;
+            const smoothness = isHovering ? 0.14 : 0.1;
 
             currentX += (targetX - currentX) * smoothness;
             currentY += (targetY - currentY) * smoothness;
             currentLift += (targetLift - currentLift) * smoothness;
             currentScale += (targetScale - currentScale) * smoothness;
 
-            currentGlowX += (targetGlowX - currentGlowX) * smoothness;
-            currentGlowY += (targetGlowY - currentGlowY) * smoothness;
+            const glowSmoothness = 0.12;
+            currentGlowX += (targetGlowX - currentGlowX) * glowSmoothness;
+            currentGlowY += (targetGlowY - currentGlowY) * glowSmoothness;
 
             card.style.setProperty("--tilt-x", `${currentX.toFixed(3)}deg`);
             card.style.setProperty("--tilt-y", `${currentY.toFixed(3)}deg`);
@@ -223,9 +227,11 @@ if (scrollTopBtn) {
             const tiltDone =
                 Math.abs(targetX - currentX) < 0.008 &&
                 Math.abs(targetY - currentY) < 0.008;
+
             const motionDone =
                 Math.abs(targetLift - currentLift) < 0.05 &&
                 Math.abs(targetScale - currentScale) < 0.0005;
+
             const glowDone =
                 Math.abs(targetGlowX - currentGlowX) < 0.04 &&
                 Math.abs(targetGlowY - currentGlowY) < 0.04;
@@ -310,7 +316,6 @@ if (scrollTopBtn) {
         });
     });
 })();
-
 
 
 /* =====================================================
@@ -457,7 +462,7 @@ if (scrollTopBtn) {
 
 
 /* =====================================================
-   SERVICE & TESTIMONIAL CARDS — CLICK TO SET ACTIVE FEATURED STATE
+   SERVICE — CLICK TO SET ACTIVE FEATURED STATE
 ===================================================== */
 
 (() => {

@@ -806,11 +806,6 @@ a.mobile-touch-value:hover {
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.service-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
-}
-
 .service-card.is-featured {
   background-color: var(--color-red-primary);
   color: var(--color-white);
@@ -1061,7 +1056,7 @@ a.mobile-touch-value:hover {
 
 .testimonials-viewport {
   width: 100%;
-  max-width: 1136px; /* 3 * 360px fixed slots + 2 * 28px gaps */
+  max-width: 1136px;
   overflow: hidden;
   padding: 16px 0 18px;
 }
@@ -1074,7 +1069,6 @@ a.mobile-touch-value:hover {
   gap: 28px;
 }
 
-/* Fixed 360px slot so active card size change never moves left/right cards */
 .testimonial-col {
   flex: 0 0 360px;
   width: 360px;
@@ -1090,7 +1084,6 @@ a.mobile-touch-value:hover {
   max-width: 360px;
 }
 
-/* Smaller side cards vs bigger active middle card */
 .testimonial-card {
   position: relative;
   width: 310px;
@@ -1115,7 +1108,6 @@ a.mobile-touch-value:hover {
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
 }
 
-/* Downward speech pointer under the featured red card */
 .testimonial-card.is-featured::after {
   content: "";
   position: absolute;
@@ -1204,7 +1196,6 @@ a.mobile-touch-value:hover {
   color: #8c8c8c;
 }
 
-/* Previous / Next Buttons */
 .testimonial-nav-btn {
   flex: 0 0 44px;
   width: 44px;
@@ -1239,7 +1230,6 @@ a.mobile-touch-value:hover {
   transform: scale(0.96);
 }
 
-/* Pagination Dots */
 .testimonial-pagination {
   display: flex;
   align-items: center;
@@ -1271,12 +1261,8 @@ a.mobile-touch-value:hover {
   background-color: var(--color-red-primary);
 }
 
-
 /* =========================================
    FOOTER SECTION
-========================================= */
-/* =========================================
-   FOOTER — FOLLOW THE WEBSITE WIDTH
 ========================================= */
 
 .site-footer {
@@ -1676,185 +1662,250 @@ a.footer-contact-value:hover {
 }
 
 
+
+/* =====================================================
+   REGISTERED MOTION VARIABLES (SMOOTH INTERPOLATION)
+===================================================== */
+@property --idle-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --idle-tilt-x {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --idle-tilt-y {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes cardIdleFloatTilt {
+  0%, 100% {
+    --idle-y: 0px;
+    --idle-tilt-x: 0deg;
+    --idle-tilt-y: 0deg;
+  }
+  50% {
+    --idle-y: -5px;
+    --idle-tilt-x: 1.1deg;
+    --idle-tilt-y: -1.1deg;
+  }
+}
+
+@keyframes videoIdleFloatTilt {
+  0%, 100% {
+    --idle-y: 0px;
+    --idle-tilt-x: 0deg;
+    --idle-tilt-y: 0deg;
+  }
+  50% {
+    --idle-y: -6px;
+    --idle-tilt-x: 1.2deg;
+    --idle-tilt-y: -1.2deg;
+  }
+}
+
 /* =====================================================
    SMOOTH ENTER & LEAVE FOR SERVICE + TESTIMONIAL CARDS
 ===================================================== */
-
 .service-card,
 .testimonial-card {
-    --tilt-x: 0deg;
-    --tilt-y: 0deg;
-    --lift-z: 0px;
-    --card-scale: 1;
-    --glow-x: 50%;
-    --glow-y: 50%;
-    --glow-opacity: 0;
-    --glow-color: rgba(244, 0, 8, 0.16);
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --lift-z: 0px;
+  --card-scale: 1;
+  --idle-y: 0px;
+  --idle-tilt-x: 0deg;
+  --idle-tilt-y: 0deg;
+  --glow-x: 50%;
+  --glow-y: 50%;
+  --glow-opacity: 0;
+  --glow-color: rgba(244, 0, 8, 0.16);
 
-    position: relative;
-    isolation: isolate;
-    transform-style: preserve-3d;
-    transform:
-        perspective(1150px)
-        rotateX(var(--tilt-x))
-        rotateY(var(--tilt-y))
-        translateZ(var(--lift-z))
-        scale(var(--card-scale));
-    will-change: transform;
-    backface-visibility: hidden;
+  position: relative;
+  isolation: isolate;
+  transform-style: preserve-3d;
 
-    /* Let JS drive smooth transform interpolation without lag/snapping */
-    transition: box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transform:
+    perspective(1150px)
+    translate3d(0, var(--idle-y), var(--lift-z))
+    rotateX(calc(var(--tilt-x) + var(--idle-tilt-x)))
+    rotateY(calc(var(--tilt-y) + var(--idle-tilt-y)))
+    scale(var(--card-scale));
+
+  will-change: transform;
+  backface-visibility: hidden;
+
+  animation: cardIdleFloatTilt 4.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+
+  transition:
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .service-card.is-featured,
 .testimonial-card.is-featured {
-    --glow-color: rgba(255, 255, 255, 0.22);
+  --glow-color: rgba(255, 255, 255, 0.22);
 }
 
 .service-card::before,
 .testimonial-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background: radial-gradient(
-        circle at var(--glow-x) var(--glow-y),
-        var(--glow-color) 0%,
-        transparent 62%
-    );
-    opacity: var(--glow-opacity);
-    transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle at var(--glow-x) var(--glow-y),
+    var(--glow-color) 0%,
+    transparent 62%
+  );
+
+  opacity: var(--glow-opacity);
+
+  transition:
+    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .service-card.is-pointer-active,
 .testimonial-card.is-pointer-active {
-    --glow-opacity: 1;
-    animation-play-state: paused;
-    box-shadow:
-        0 20px 38px rgba(0, 0, 0, 0.16),
-        0 6px 14px rgba(0, 0, 0, 0.06);
+  --glow-opacity: 1;
+  --idle-y: 0px;
+  --idle-tilt-x: 0deg;
+  --idle-tilt-y: 0deg;
+
+  animation-play-state: paused;
+
+  box-shadow:
+    0 20px 38px rgba(0, 0, 0, 0.16),
+    0 6px 14px rgba(0, 0, 0, 0.06);
 }
 
 .service-card:hover,
 .service-card.is-pointer-active,
 .testimonial-card:hover,
 .testimonial-card.is-pointer-active {
-    transform:
-        perspective(1150px)
-        rotateX(var(--tilt-x))
-        rotateY(var(--tilt-y))
-        translateZ(var(--lift-z))
-        scale(var(--card-scale));
+  transform:
+    perspective(1150px)
+    translate3d(0, var(--idle-y), var(--lift-z))
+    rotateX(calc(var(--tilt-x) + var(--idle-tilt-x)))
+    rotateY(calc(var(--tilt-y) + var(--idle-tilt-y)))
+    scale(var(--card-scale));
 }
-
 
 /* =====================================================
    VIDEO CARD — PREMIUM 3D INTERACTION
-   Preserve original position and dimensions
 ===================================================== */
-
-/* Keep the existing top positioning */
 .services-video-link {
-    --tilt-x: 0deg;
-    --tilt-y: 0deg;
-    --lift-z: 0px;
-    --card-scale: 1;
-    --glow-x: 50%;
-    --glow-y: 50%;
-    --glow-opacity: 0;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --lift-z: 0px;
+  --card-scale: 1;
+  --idle-y: 0px;
+  --idle-tilt-x: 0deg;
+  --idle-tilt-y: 0deg;
+  --glow-x: 50%;
+  --glow-y: 50%;
+  --glow-opacity: 0;
 
-    position: relative;
-    transform-style: preserve-3d;
-    backface-visibility: hidden;
-    will-change: transform;
+  position: relative;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
 
-    transform:
-        perspective(1150px)
-        rotateX(var(--tilt-x))
-        rotateY(var(--tilt-y))
-        translateZ(var(--lift-z))
-        scale(var(--card-scale));
+  transform:
+    perspective(1150px)
+    translate3d(0, var(--idle-y), var(--lift-z))
+    rotateX(calc(var(--tilt-x) + var(--idle-tilt-x)))
+    rotateY(calc(var(--tilt-y) + var(--idle-tilt-y)))
+    scale(var(--card-scale));
 
-    animation: premiumCardFloat 4.6s ease-in-out infinite;
+  animation: videoIdleFloatTilt 5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
 
-    transition:
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Cursor-following glow */
 .services-video-link::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
 
-    background: radial-gradient(
-        circle at var(--glow-x) var(--glow-y),
-        rgba(255, 255, 255, 0.22),
-        transparent 62%
-    );
+  background: radial-gradient(
+    circle at var(--glow-x) var(--glow-y),
+    rgba(255, 255, 255, 0.22),
+    transparent 62%
+  );
 
-    opacity: var(--glow-opacity);
-    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: var(--glow-opacity);
+
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Active hover */
 .services-video-link.is-pointer-active {
-    --lift-z: 14px;
-    --card-scale: 1.018;
-    --glow-opacity: 1;
+  --lift-z: 14px;
+  --card-scale: 1.018;
+  --idle-y: 0px;
+  --idle-tilt-x: 0deg;
+  --idle-tilt-y: 0deg;
+  --glow-opacity: 1;
 
-    animation-play-state: paused;
+  animation-play-state: paused;
 
-    box-shadow:
-        0 22px 42px rgba(0, 0, 0, 0.32),
-        0 8px 18px rgba(0, 0, 0, 0.14);
+  box-shadow:
+    0 22px 42px rgba(0, 0, 0, 0.32),
+    0 8px 18px rgba(0, 0, 0, 0.14);
 }
 
-/* Preserve image and caption layering */
 .services-video-img,
 .services-video-caption {
-    position: relative;
-    z-index: 1;
+  position: relative;
+  z-index: 1;
 }
 
-/* Smooth image zoom effect */
 .services-video-img {
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .services-video-link:hover .services-video-img {
-    transform: scale(1.03);
+  transform: scale(1.03);
 }
 
-/* Touch devices */
 @media (hover: none), (pointer: coarse) {
-    .services-video-link {
-        animation: none;
-        transform: none;
-        transition: none;
-    }
+  .service-card,
+  .testimonial-card,
+  .services-video-link {
+    animation: none;
+    transform: none;
+    transition: none;
+  }
 
-    .services-video-link::before {
-        display: none;
-    }
+  .services-video-link::before {
+    display: none;
+  }
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-    .services-video-link {
-        animation: none !important;
-        transform: none !important;
-        transition: none !important;
-    }
+  .service-card,
+  .testimonial-card,
+  .services-video-link {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
 
-    .services-video-link::before {
-        display: none;
-    }
+  .services-video-link::before {
+    display: none;
+  }
 }
 
 
@@ -2480,12 +2531,3 @@ a.footer-contact-value:hover {
   transform: translateY(-1px);
 }
 
-@media (max-width: 640px) {
-  .contact-popup-dialog {
-    padding: 30px 20px 24px;
-  }
-
-  .contact-popup-heading {
-    font-size: 23px;
-  }
-}
