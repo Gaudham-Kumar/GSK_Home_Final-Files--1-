@@ -7,7 +7,7 @@
   --color-white: #ffffff;
   --color-ink: #121a69;
   --container-width: 1520px;
-  --hero-height: 730px;
+  --hero-height: 50vh;
 }
 
 *,
@@ -36,62 +36,89 @@ body {
   background-color: #ffffff;
 }
 
-/* Full-bleed wrapper locked to 730px height */
+/* Half-screen hero section */
 .home-hero {
   position: relative;
   width: 100%;
   height: var(--hero-height);
-  min-height: var(--hero-height);
+  min-height: 300px;
   max-height: var(--hero-height);
   overflow: hidden;
   display: flex;
   justify-content: center;
+  background-color: #0b2256;
 }
 
-/* Entire image visible with zero top/bottom/side cropping */
-
-/* HERO BACKGROUND IMAGE — CENTERED AND RESPONSIVE */
-
+/* HERO BACKGROUND IMAGE */
 .hero-bg-img {
-    position: absolute;
-    top: 0;
-    left: 50%;
-
-    width: min(100%, var(--container-width));
-    max-width: none;
-
-    height: var(--hero-height);
-
-    transform: translateX(-50%);
-    transform-origin: center center;
-
-    object-fit: fill;
-    object-position: center center;
-
-    display: block;
-    z-index: 0;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  transform: translateX(-50%);
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  z-index: 0;
 }
 
-/* 1520px x 730px stage container */
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(9, 28, 74, 0.86) 0%,
+    rgba(12, 39, 98, 0.78) 50%,
+    rgba(9, 28, 74, 0.86) 100%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Hero stage container */
 .hero-container {
   position: relative;
   z-index: 1;
-  width: var(--container-width);
-  min-width: var(--container-width);
-  height: var(--hero-height);
-  padding: 18px 64px 44px 44px;
+  width: min(100%, var(--container-width));
+  height: 100%;
+  padding: 12px 48px 28px;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
 }
 
-/* Header */
+/* Header & Sticky Scroll State */
 .hero-header {
+  position: relative;
+  width: 100%;
+  z-index: 1100;
+  background: transparent;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-header.is-sticky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(9, 28, 74, 0.96);
+  box-shadow: 0 6px 20px rgba(6, 16, 46, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+.hero-header-inner {
+  width: min(100%, var(--container-width));
+  margin: 0 auto;
+  padding: 6px 48px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  background: transparent;
+}
+
+.hero-header:not(.is-sticky) .hero-header-inner {
+  padding: 0;
 }
 
 .brand-lockup {
@@ -99,14 +126,17 @@ body {
   align-items: center;
   text-decoration: none;
   flex-shrink: 0;
-  margin-left: -6px;
-  margin-top: -2px;
 }
 
 .brand-logo {
   height: 163px;
   width: auto;
   display: block;
+  transition: height 0.22s ease;
+}
+
+.hero-header.is-sticky .brand-logo {
+  height: 60px;
 }
 
 /* Navigation */
@@ -146,11 +176,12 @@ body {
   pointer-events: none;
 }
 
-.nav-item.is-active .nav-flame,
-.nav-item:hover .nav-flame {
+/* Show flame logo ONLY when active, never on hover */
+.nav-item.is-active .nav-flame {
   opacity: 1;
   transform: scale(1);
 }
+
 
 .nav-link {
   text-decoration: none;
@@ -158,7 +189,7 @@ body {
   font-size: 18px;
   font-weight: 400;
   line-height: 30px;
-  color:white;
+  color: white;
   background: transparent;
   white-space: nowrap;
   transition: color 0.2s ease;
@@ -172,6 +203,43 @@ body {
   color: var(--color-red-primary);
 }
 
+
+/* Hero Banner Center Title & Breadcrumb */
+.hero-banner-content {
+  margin: auto 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-page-title {
+  font-family: var(--font-poppins);
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-white);
+}
+
+.hero-breadcrumb {
+  font-family: var(--font-poppins);
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-breadcrumb a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+}
+
+.hero-breadcrumb a:hover {
+  color: var(--color-red-primary);
+}
 
 /* Hamburger Toggle Button (hidden on desktop >= 1025px) */
 .mobile-menu-toggle {
@@ -433,30 +501,296 @@ a.mobile-touch-value:hover {
 
 
 /* =========================================
+   OUR CURRENT PROJECTS SECTION
+========================================= */
+
+.current-projects-section {
+  position: relative;
+  width: 100%;
+  background-image: url("Images/About\ Us_BG.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #344350;
+  padding: 72px 48px;
+  overflow: hidden;
+}
+
+/* Soft light overlay so dark text remains easy to read over the background image */
+.current-projects-bg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.current-projects-container {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1320px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 56px;
+}
+
+.current-projects-list-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.current-projects-heading {
+  font-family: var(--font-poppins);
+  font-size: clamp(28px, 2.5vw, 38px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #2f3e4d;
+  margin-bottom: 28px;
+}
+
+.current-projects-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.current-project-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-family: var(--font-poppins);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #6b7280;
+}
+
+/* Red gear/sunburst bullet marker */
+.current-project-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  border-radius: 50%;
+  border: 2px dotted var(--color-red-primary);
+}
+
+.current-project-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--color-red-primary);
+  transform: translate(-50%, -50%);
+}
+
+.current-projects-media-col {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.current-project-image-frame {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #e5e7eb;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+}
+
+.current-project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+
+
+/* =========================================
+   OUR INDIA PROJECTS SECTION
+   MATCHED WITH REFERENCE IMAGE
+========================================= */
+
+.india-projects-section {
+    position: relative;
+    width: 100%;
+    background-color: #182C65;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+/* MAIN GRID */
+
+.india-projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    height: 770px;
+    min-height: 770px;
+}
+
+/* LEFT IMAGE COLUMN */
+
+.india-projects-media-col {
+    position: relative;
+    width: 870px;
+    height: 100%;
+    min-height: 597px;
+    overflow: hidden;
+}
+
+.india-projects-image {
+    display: block;
+    width: 770px;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* RIGHT CONTENT COLUMN */
+
+.india-projects-content-col {
+    background-color: #182C65;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 24px 96px 24px 0;
+    box-sizing: border-box;
+}
+
+/* CONTENT INNER */
+
+.india-projects-content-inner {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 0;
+}
+
+/* SECTION HEADING */
+
+.india-projects-heading {
+    font-family: var(--font-poppins);
+    font-size: 50px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #ffffff;
+    text-align: justify;
+    text-align-last: left;
+    word-spacing: 0.04em;
+
+    margin: 0 0 22px;
+}
+
+/* SUBTITLE */
+
+.india-projects-subtitle {
+    font-family: var(--font-poppins);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.95);
+    text-align: justify;
+    text-align-last: left;
+    word-spacing: 0.04em;
+
+    margin: 0 0 18px;
+}
+
+/* PROJECT LIST */
+
+.india-projects-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+
+    margin: 0;
+    padding: 0;
+}
+
+/* INDIVIDUAL PROJECT */
+
+.india-project-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    width: 556px;
+
+    font-family: var(--font-poppins);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: justify;
+    text-align-last: left;
+    word-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.96);
+}
+
+/* RED GEAR / SUNBURST BULLET */
+
+.india-project-icon {
+    position: relative;
+    flex-shrink: 0;
+
+    width: 18px;
+    height: 18px;
+
+    margin-top: 4px;
+
+    border-radius: 50%;
+    border: 2px dotted #D52B42;
+    box-sizing: border-box;
+}
+
+.india-project-icon::after {
+    content: "";
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 3px;
+    height: 3px;
+
+    border-radius: 50%;
+    background-color: #D52B42;
+
+    transform: translate(-50%, -50%);
+}
+
+
+
+/* =========================================
    FOOTER SECTION
 ========================================= */
 
 .site-footer {
-    position: relative;
-    top: 0;
-    left: 0;
-    transform: none;
-
-    width: min(100%, 1520px);
-    max-width: 1520px;
-    margin-left: auto;
-    margin-right: auto;
-
-    box-sizing: border-box;
-
-    display: flex;
-    justify-content: center;
-    overflow: hidden;
-
-    background-color: #0e235c;
-    color: var(--color-white);
-
-    padding: 64px 0 20px;
+  position: relative;
+  top: 0;
+  left: 0;
+  transform: none;
+  width: min(100%, 1520px);
+  max-width: 1520px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #0e235c;
+  color: var(--color-white);
+  padding: 64px 0 20px;
 }
 
 .footer-bg-img {
@@ -603,7 +937,6 @@ a.footer-contact-value:hover {
   text-decoration: underline;
 }
 
-
 .footer-bottom-bar {
   width: 100%;
   position: relative;
@@ -624,7 +957,6 @@ a.footer-contact-value:hover {
   height: 2px;
   background-color: rgba(255, 255, 255, 0.759);
 }
-
 
 .footer-bottom-inner {
   width: 100%;
@@ -745,15 +1077,12 @@ a.footer-contact-value:hover {
 ========================================= */
 
 .floating-rail-btn.is-scroll-top {
-    position: fixed !important;
-
-    left: auto !important;
-    right: max(14px, calc((100vw - 1520px) / 2 + 24px)) !important;
-
-    top: auto !important;
-    bottom: 24px !important;
-
-    z-index: 1500;
+  position: fixed !important;
+  left: auto !important;
+  right: max(14px, calc((100vw - 1520px) / 2 + 24px)) !important;
+  top: auto !important;
+  bottom: 24px !important;
+  z-index: 1500;
 }
 
 .floating-rail-btn.is-hidden {
@@ -784,7 +1113,6 @@ a.footer-contact-value:hover {
   height: 25px;
   display: block;
 }
-
 
 /* =========================================
    WEBSITE & FOOTER LOGO HOVER TOOLTIP
@@ -831,7 +1159,6 @@ a.footer-contact-value:hover {
   visibility: visible;
   transform: translate(-50%, 0);
 }
-
 
 /* =====================================================
    CONTACT FORM POPUP & CONFIRMATION MESSAGE POPUP

@@ -18,78 +18,88 @@
 <body>
   <div class="viewport-shell">
     <section class="home-hero" id="home" aria-label="Home Hero Section">
-      <!-- Full uncropped background image inside 1520x730 -->
+      <!-- Full uncropped background image -->
       <img
         src="Images/Banner.jpg"
         alt="Solar Panel background"
         class="hero-bg-img"
       >
+      <div class="hero-bg-overlay" aria-hidden="true"></div>
 
-      <!-- Centered locked container -->
+      <!-- Centered hero container -->
       <div class="hero-container">
         <!-- Top Navigation Bar -->
         <header class="hero-header">
-          <a
-            href="#home"
-            class="brand-lockup"
-            aria-label="GSK Synergy Home"
-            data-tooltip="GSK Synergy"
-            title="GSK Synergy"
-          >
-            <img src="Images/SVGs/H_W_Logo.png" alt="GSK Synergy — Save the Nature" class="brand-logo">
-          </a>
+          <div class="hero-header-inner">
+            <a
+              href="#home"
+              class="brand-lockup"
+              aria-label="GSK Synergy Home"
+              data-tooltip="GSK Synergy"
+              title="GSK Synergy"
+            >
+              <img src="Images/SVGs/H_W_Logo.png" alt="GSK Synergy — Save the Nature" class="brand-logo">
+            </a>
 
-          <nav class="main-nav" aria-label="Primary Navigation">
-            <ul class="nav-list">
-              <li class="nav-item is-active">
-                <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="nav-flame">
-                <a href="#home" class="nav-link">Home</a>
-              </li>
-              <li class="nav-item">
-                <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="nav-flame">
-                <a href="..Home/index.html#about" class="nav-link">About Us</a>
-              </li>
-              <li class="nav-item">
-                <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="nav-flame">
-                <a href="..Home/index.html#services" class="nav-link">Services</a>
-              </li>
-              <li class="nav-item">
-                <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="nav-flame">
-                <a href="projects.html" class="nav-link">Projects</a>
-              </li>
-              <li class="nav-item">
-                <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="nav-flame">
-                <a href="#contact" class="nav-link">Contact Us</a>
-              </li>
-            </ul>
-          </nav>
+            <nav class="main-nav" aria-label="Primary Navigation">
+              <ul class="nav-list">
+                <li class="nav-item">
+                  <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="nav-flame">
+                  <a href="../Home/index.html#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                  <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="nav-flame">
+                  <a href="../Home/index.html#about" class="nav-link">About Us</a>
+                </li>
+                <li class="nav-item">
+                  <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="nav-flame">
+                  <a href="../Home/index.html#services" class="nav-link">Services</a>
+                </li>
+                <li class="nav-item is-active">
+                  <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="nav-flame">
+                  <a href="projects.html" class="nav-link">Projects</a>
+                </li>
+                <li class="nav-item">
+                  <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="nav-flame">
+                  <a href="#contact" class="nav-link">Contact Us</a>
+                </li>
+              </ul>
+            </nav>
 
-          <div class="social-links" role="group" aria-label="Social Media Links">
-            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
-              <img src="Images/SVGs/Social_Icons%20(1).svg" alt="Facebook" class="social-icon">
-            </a>
-            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Linked-In">
-              <img src="Images/SVGs/Social_Icons%20(2).svg" alt="LinkedIn" class="social-icon">
-            </a>
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
-              <img src="Images/SVGs/Social_Icons%20(3).svg" alt="Instagram" class="social-icon">
-            </a>
+            <div class="social-links" role="group" aria-label="Social Media Links">
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+                <img src="Images/SVGs/Social_Icons%20(1).svg" alt="Facebook" class="social-icon">
+              </a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Linked-In">
+                <img src="Images/SVGs/Social_Icons%20(2).svg" alt="LinkedIn" class="social-icon">
+              </a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+                <img src="Images/SVGs/Social_Icons%20(3).svg" alt="Instagram" class="social-icon">
+              </a>
+            </div>
+
+            <button
+              type="button"
+              class="mobile-menu-toggle"
+              aria-label="Open Navigation Menu"
+              aria-expanded="false"
+              aria-controls="mobileNavDrawer"
+            >
+              <span class="hamburger-line"></span>
+              <span class="hamburger-line"></span>
+              <span class="hamburger-line"></span>
+            </button>
           </div>
-
-          <button
-            type="button"
-            class="mobile-menu-toggle"
-            aria-label="Open Navigation Menu"
-            aria-expanded="false"
-            aria-controls="mobileNavDrawer"
-          >
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-          </button>
         </header>
 
-        
+        <div class="hero-banner-content">
+          <h1 class="hero-page-title">Projects</h1>
+          <p class="hero-breadcrumb">
+            <a href="../Home/index.html">Home</a>
+            <span aria-hidden="true">&raquo;</span>
+            <span>Projects</span>
+          </p>
+        </div>
       </div>
     </section>
 
@@ -122,8 +132,8 @@
 
       <nav class="mobile-drawer-nav" aria-label="Mobile Menu Links">
         <ul class="mobile-nav-list">
-          <li class="mobile-nav-item is-active">
-            <a href="#home" class="mobile-nav-link">
+          <li class="mobile-nav-item">
+            <a href="../Home/index.html#home" class="mobile-nav-link">
               <span class="mobile-nav-link-inner">
                 <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="mobile-nav-flame">
                 <span>Home</span>
@@ -131,7 +141,7 @@
             </a>
           </li>
           <li class="mobile-nav-item">
-            <a href="..Home/index.html#about" class="mobile-nav-link">
+            <a href="../Home/index.html#about" class="mobile-nav-link">
               <span class="mobile-nav-link-inner">
                 <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="mobile-nav-flame">
                 <span>About Us</span>
@@ -139,14 +149,14 @@
             </a>
           </li>
           <li class="mobile-nav-item">
-            <a href="..Home/index.html#services" class="mobile-nav-link">
+            <a href="../Home/index.html#services" class="mobile-nav-link">
               <span class="mobile-nav-link-inner">
                 <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="mobile-nav-flame">
                 <span>Services</span>
               </span>
             </a>
           </li>
-          <li class="mobile-nav-item">
+          <li class="mobile-nav-item is-active">
             <a href="projects.html" class="mobile-nav-link">
               <span class="mobile-nav-link-inner">
                 <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="mobile-nav-flame">
@@ -208,7 +218,88 @@
       </div>
     </aside>
 
-    
+
+    <section class="current-projects-section" id="current-projects" aria-label="Our Current Projects">
+  <div class="current-projects-bg-overlay" aria-hidden="true"></div>
+
+  <div class="current-projects-container">
+    <div class="current-projects-list-col">
+      <h2 class="current-projects-heading">Our Current Projects</h2>
+
+      <ul class="current-projects-list">
+        <li class="current-project-item">
+          <span class="current-project-icon" aria-hidden="true"></span>
+          <span>Kabarak University Kenya (550 Bed Multispecialty Hospital and 150MW Solar Power Plant)</span>
+        </li>
+        <li class="current-project-item">
+          <span class="current-project-icon" aria-hidden="true"></span>
+          <span>Congo 200MW Solar Power Plant</span>
+        </li>
+        <li class="current-project-item">
+          <span class="current-project-icon" aria-hidden="true"></span>
+          <span>Zimbabwe 200MW Solar Power Plant</span>
+        </li>
+        <li class="current-project-item">
+          <span class="current-project-icon" aria-hidden="true"></span>
+          <span>Cambodia Proposed 300MW Solar Power Plant</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="current-projects-media-col">
+      <div class="current-project-image-frame">
+        <!-- Replace with your project image path inside Projects/Images/ -->
+        <img
+          src="Images/Section (1).jpg"
+          alt="Engineer inspecting yellow structural steelwork on site"
+          class="current-project-image"
+        >
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="india-projects-section" id="india-projects" aria-label="Our India Projects">
+  <div class="india-projects-grid">
+    <div class="india-projects-media-col">
+      <!-- Replace with your bridge/India project image path inside Projects/Images/ -->
+      <img
+        src="Images/Section (2).jpg"
+        alt="Cable-stayed bridge over water in India"
+        class="india-projects-image"
+      >
+    </div>
+
+    <div class="india-projects-content-col">
+      <div class="india-projects-content-inner">
+        <h2 class="india-projects-heading">Our India Projects</h2>
+        <p class="india-projects-subtitle">Our some of the other projects executed,</p>
+
+        <ul class="india-projects-list">
+          <li class="india-project-item">
+            <span class="india-project-icon" aria-hidden="true"></span>
+            <span>4 Mw in 2013 - EPC; 25 Mw in 2018 (Part of 1000 Mw large scale Solar park) - Erection, Commissioning &amp; testing;</span>
+          </li>
+          <li class="india-project-item">
+            <span class="india-project-icon" aria-hidden="true"></span>
+            <span>10 Mw - 2019 Engineering, Procurement, Testing &amp; Commissioning;</span>
+          </li>
+          <li class="india-project-item">
+            <span class="india-project-icon" aria-hidden="true"></span>
+            <span>50 Mw part of 300Mw large scale Solar Power plant. in 2020 - Erection, Commissioning &amp; testing;</span>
+          </li>
+          <li class="india-project-item">
+            <span class="india-project-icon" aria-hidden="true"></span>
+            <span>Operations Maintenance of various Mw scale Solar power plants in various locations. Also we have provided Design &amp; Consultation for various projects ranging from 1 to 200Mw. Supplied small systems like Stand alone and SPV micro grid Systems. Refurbication of outdated Solar plants by reverse engineering.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 
     <footer class="site-footer" id="contact">
       <img
@@ -488,7 +579,7 @@
         </button>
       </div>
     </div>
-    
+
   </div>
 
   <script src="project.js"></script>

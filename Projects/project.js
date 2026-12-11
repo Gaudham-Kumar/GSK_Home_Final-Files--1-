@@ -1,3 +1,20 @@
+/* =====================================================
+   GSK SYNERGY — STICKY NAVBAR ON SCROLL
+===================================================== */
+(() => {
+  const header = document.querySelector(".hero-header");
+  if (!header) return;
+
+  function updateStickyHeader() {
+    const isScrolled = window.scrollY > 40;
+    header.classList.toggle("is-sticky", isScrolled);
+  }
+
+  window.addEventListener("scroll", updateStickyHeader, { passive: true });
+  window.addEventListener("resize", updateStickyHeader, { passive: true });
+  updateStickyHeader();
+})();
+
 (function () {
   const toggleBtn = document.querySelector(".mobile-menu-toggle");
   const closeBtn = document.getElementById("mobileMenuClose");
@@ -13,13 +30,12 @@
     .map((id) => document.querySelector(id))
     .filter(Boolean);
 
-  let currentActiveHref = "#home";
+  let currentActiveHref = "projects.html";
   let scrollLockHref = null;
   let scrollLockTimer = null;
 
-  // Projects is a separate page, so it is active by page, not by scroll position
   const projectsHref = "projects.html";
-  const isProjectsPage = /\/projects(\.html)?\/?$/.test(window.location.pathname);
+  const isProjectsPage = /\/projects(\.html)?\/?$/.test(window.location.pathname) || true;
 
   function setActiveNavByHref(targetHref) {
     if (!targetHref || (!targetHref.startsWith("#") && targetHref !== projectsHref)) return;
@@ -68,7 +84,6 @@
     const headerOffset = header ? header.getBoundingClientRect().height + 24 : 110;
     const scrollMarker = window.scrollY + Math.min(220, Math.max(110, headerOffset));
 
-    // If scrolled to the very bottom of the page, activate the last tracked section (#contact)
     const nearBottom =
       window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
     if (nearBottom) {
@@ -155,7 +170,6 @@
     });
   });
 
-  // Close the mobile menu when leaving for the Projects page
   drawer.querySelectorAll(`a[href="${projectsHref}"]`).forEach((link) => {
     link.addEventListener("click", closeMenu);
   });
@@ -176,8 +190,6 @@
   syncActiveNavWithScroll();
 })();
 
-
-
 /* =========================================
    SCROLL TO TOP — HERO-BASED VISIBILITY
 ========================================= */
@@ -186,272 +198,256 @@ const scrollTopBtn = document.getElementById("scrollTopBtn");
 const homeSection = document.getElementById("home");
 
 function updateScrollTopVisibility() {
-    if (!scrollTopBtn) return;
+  if (!scrollTopBtn) return;
 
-    if (!homeSection) {
-        scrollTopBtn.classList.toggle(
-            "is-hidden",
-            window.scrollY <= 100
-        );
-        return;
-    }
+  if (!homeSection) {
+    scrollTopBtn.classList.toggle("is-hidden", window.scrollY <= 100);
+    return;
+  }
 
-    const homeRect = homeSection.getBoundingClientRect();
-    const isPastHero = homeRect.bottom <= 0;
+  const homeRect = homeSection.getBoundingClientRect();
+  const isPastHero = homeRect.bottom <= 0;
 
-    scrollTopBtn.classList.toggle("is-hidden", !isPastHero);
+  scrollTopBtn.classList.toggle("is-hidden", !isPastHero);
 }
 
 if (scrollTopBtn) {
+  scrollTopBtn.addEventListener("click", () => {
+    if (homeSection) {
+      homeSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    } else {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+  });
 
-    scrollTopBtn.addEventListener("click", () => {
-        if (homeSection) {
-            homeSection.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-        } else {
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-        }
-    });
-
-    window.addEventListener(
-        "scroll",
-        updateScrollTopVisibility,
-        { passive: true }
-    );
-
-    window.addEventListener(
-        "resize",
-        updateScrollTopVisibility,
-        { passive: true }
-    );
-
-    updateScrollTopVisibility();
+  window.addEventListener("scroll", updateScrollTopVisibility, { passive: true });
+  window.addEventListener("resize", updateScrollTopVisibility, { passive: true });
+  updateScrollTopVisibility();
 }
-
-
 
 /* =====================================================
    CONTACT FORM POPUP & CONFIRMATION MESSAGE POPUP
 ===================================================== */
 
 (() => {
-    const formBackdrop = document.getElementById("contactFormBackdrop");
-    const formDialog = document.getElementById("contactFormDialog");
-    const formCloseBtn = document.getElementById("contactFormClose");
-    const contactForm = document.getElementById("gskContactForm");
+  const formBackdrop = document.getElementById("contactFormBackdrop");
+  const formDialog = document.getElementById("contactFormDialog");
+  const formCloseBtn = document.getElementById("contactFormClose");
+  const contactForm = document.getElementById("gskContactForm");
 
-    const nameInput = document.getElementById("contactName");
-    const numberInput = document.getElementById("contactNumber");
-    const emailInput = document.getElementById("contactEmail");
-    const dateInput = document.getElementById("contactDate");
+  const nameInput = document.getElementById("contactName");
+  const numberInput = document.getElementById("contactNumber");
+  const emailInput = document.getElementById("contactEmail");
+  const dateInput = document.getElementById("contactDate");
 
-    const errorName = document.getElementById("errorName");
-    const errorNumber = document.getElementById("errorNumber");
-    const errorEmail = document.getElementById("errorEmail");
-    const errorDate = document.getElementById("errorDate");
+  const errorName = document.getElementById("errorName");
+  const errorNumber = document.getElementById("errorNumber");
+  const errorEmail = document.getElementById("errorEmail");
+  const errorDate = document.getElementById("errorDate");
 
-    const messageBackdrop = document.getElementById("contactMessageBackdrop");
-    const messageDialog = document.getElementById("contactMessageDialog");
-    const messageCloseBtn = document.getElementById("contactMessageClose");
-    const messageOkBtn = document.getElementById("contactMessageOkBtn");
-    const messageTitle = document.getElementById("contactMessageTitle");
-    const messageText = document.getElementById("contactMessageText");
+  const messageBackdrop = document.getElementById("contactMessageBackdrop");
+  const messageDialog = document.getElementById("contactMessageDialog");
+  const messageCloseBtn = document.getElementById("contactMessageClose");
+  const messageOkBtn = document.getElementById("contactMessageOkBtn");
+  const messageTitle = document.getElementById("contactMessageTitle");
+  const messageText = document.getElementById("contactMessageText");
 
-    if (!formBackdrop || !formDialog || !contactForm) return;
+  if (!formBackdrop || !formDialog || !contactForm) return;
 
-    function clearErrors() {
-        [
-            [nameInput, errorName],
-            [numberInput, errorNumber],
-            [emailInput, errorEmail],
-            [dateInput, errorDate]
-        ].forEach(([input, errorEl]) => {
-            if (input) input.classList.remove("is-invalid");
-            if (errorEl) errorEl.textContent = "";
-        });
-    }
-
-    function setFieldError(input, errorEl, message) {
-        if (input) input.classList.add("is-invalid");
-        if (errorEl) errorEl.textContent = message;
-    }
-
-    function openFormPopup() {
-        clearErrors();
-        formBackdrop.classList.add("is-open");
-        formBackdrop.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-        if (nameInput) {
-            window.setTimeout(() => nameInput.focus(), 60);
-        }
-    }
-
-    function closeFormPopup() {
-        formBackdrop.classList.remove("is-open");
-        formBackdrop.setAttribute("aria-hidden", "true");
-        if (!messageBackdrop || !messageBackdrop.classList.contains("is-open")) {
-            document.body.style.overflow = "";
-        }
-    }
-
-    function openMessagePopup(submittedName, submittedDate) {
-        if (messageTitle) {
-            messageTitle.textContent = "Thank You!";
-        }
-        if (messageText) {
-            messageText.textContent =
-                `Thank you, ${submittedName}. Your inquiry for ${submittedDate} has been submitted successfully.`;
-        }
-        if (messageBackdrop) {
-            messageBackdrop.classList.add("is-open");
-            messageBackdrop.setAttribute("aria-hidden", "false");
-            document.body.style.overflow = "hidden";
-        }
-    }
-
-    function closeMessagePopup() {
-        if (!messageBackdrop) return;
-        messageBackdrop.classList.remove("is-open");
-        messageBackdrop.setAttribute("aria-hidden", "true");
-        if (!formBackdrop.classList.contains("is-open")) {
-            document.body.style.overflow = "";
-        }
-    }
-
-    const triggerSelectors = [
-        ".main-nav a[href='#contact']",
-        "#mobileNavDrawer a[href='#contact']",
-        ".site-footer a[href='#contact']",
-        ".site-footer a[href^='mailto:']"
-    ];
-
-    document.querySelectorAll(triggerSelectors.join(", ")).forEach((trigger) => {
-        trigger.addEventListener("click", (event) => {
-            event.preventDefault();
-            openFormPopup();
-        });
-    });
-
-    if (formCloseBtn) {
-        formCloseBtn.addEventListener("click", closeFormPopup);
-    }
-
-    if (messageCloseBtn) {
-        messageCloseBtn.addEventListener("click", closeMessagePopup);
-    }
-
-    if (messageOkBtn) {
-        messageOkBtn.addEventListener("click", closeMessagePopup);
-    }
-
-    if (messageBackdrop && messageDialog) {
-        messageBackdrop.addEventListener("click", (event) => {
-            if (!messageDialog.contains(event.target)) {
-                closeMessagePopup();
-            }
-        });
-    }
-
-    function validateForm() {
-        clearErrors();
-        let isValid = true;
-        let firstInvalid = null;
-
-        const nameVal = nameInput ? nameInput.value.trim() : "";
-        const numberVal = numberInput ? numberInput.value.trim() : "";
-        const emailVal = emailInput ? emailInput.value.trim() : "";
-        const dateVal = dateInput ? dateInput.value.trim() : "";
-
-        if (!nameVal) {
-            setFieldError(nameInput, errorName, "Please fill in your name.");
-            isValid = false;
-            if (!firstInvalid) firstInvalid = nameInput;
-        } else if (!/^[A-Za-z][A-Za-z\s.'-]{1,79}$/.test(nameVal)) {
-            setFieldError(
-                nameInput,
-                errorName,
-                "Name must be at least 2 characters and contain only letters and spaces."
-            );
-            isValid = false;
-            if (!firstInvalid) firstInvalid = nameInput;
-        }
-
-        const digitsOnly = numberVal.replace(/\D/g, "");
-        if (!numberVal) {
-            setFieldError(numberInput, errorNumber, "Please fill in your phone number.");
-            isValid = false;
-            if (!firstInvalid) firstInvalid = numberInput;
-        } else if (!/^[+]?[0-9\s\-()]{7,20}$/.test(numberVal) || digitsOnly.length < 7 || digitsOnly.length > 15) {
-            setFieldError(
-                numberInput,
-                errorNumber,
-                "Enter a valid phone number containing 7 to 15 digits."
-            );
-            isValid = false;
-            if (!firstInvalid) firstInvalid = numberInput;
-        }
-
-        if (!emailVal) {
-            setFieldError(emailInput, errorEmail, "Please fill in your email address.");
-            isValid = false;
-            if (!firstInvalid) firstInvalid = emailInput;
-        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
-            setFieldError(
-                emailInput,
-                errorEmail,
-                "Enter a valid email address (e.g. name@example.com)."
-            );
-            isValid = false;
-            if (!firstInvalid) firstInvalid = emailInput;
-        }
-
-        if (!dateVal) {
-            setFieldError(dateInput, errorDate, "Please select a date.");
-            isValid = false;
-            if (!firstInvalid) firstInvalid = dateInput;
-        } else if (!/^\d{4}-\d{2}-\d{2}$/.test(dateVal) || Number.isNaN(Date.parse(dateVal))) {
-            setFieldError(dateInput, errorDate, "Please choose a valid date.");
-            isValid = false;
-            if (!firstInvalid) firstInvalid = dateInput;
-        }
-
-        if (!isValid && firstInvalid) {
-            firstInvalid.focus();
-        }
-
-        return { isValid, nameVal, dateVal };
-    }
-
+  function clearErrors() {
     [
-        [nameInput, errorName],
-        [numberInput, errorNumber],
-        [emailInput, errorEmail],
-        [dateInput, errorDate]
+      [nameInput, errorName],
+      [numberInput, errorNumber],
+      [emailInput, errorEmail],
+      [dateInput, errorDate]
     ].forEach(([input, errorEl]) => {
-        if (!input) return;
-        input.addEventListener("input", () => {
-            input.classList.remove("is-invalid");
-            if (errorEl) errorEl.textContent = "";
-        });
-        input.addEventListener("change", () => {
-            input.classList.remove("is-invalid");
-            if (errorEl) errorEl.textContent = "";
-        });
+      if (input) input.classList.remove("is-invalid");
+      if (errorEl) errorEl.textContent = "";
     });
+  }
 
-    contactForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const result = validateForm();
-        if (!result.isValid) return;
+  function setFieldError(input, errorEl, message) {
+    if (input) input.classList.add("is-invalid");
+    if (errorEl) errorEl.textContent = message;
+  }
 
-        contactForm.reset();
-        clearErrors();
-        closeFormPopup();
-        openMessagePopup(result.nameVal, result.dateVal);
+  function openFormPopup() {
+    clearErrors();
+    formBackdrop.classList.add("is-open");
+    formBackdrop.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    if (nameInput) {
+      window.setTimeout(() => nameInput.focus(), 60);
+    }
+  }
+
+  function closeFormPopup() {
+    formBackdrop.classList.remove("is-open");
+    formBackdrop.setAttribute("aria-hidden", "true");
+    if (!messageBackdrop || !messageBackdrop.classList.contains("is-open")) {
+      document.body.style.overflow = "";
+    }
+  }
+
+  function openMessagePopup(submittedName, submittedDate) {
+    if (messageTitle) {
+      messageTitle.textContent = "Thank You!";
+    }
+    if (messageText) {
+      messageText.textContent =
+        `Thank you, ${submittedName}. Your inquiry for ${submittedDate} has been submitted successfully.`;
+    }
+    if (messageBackdrop) {
+      messageBackdrop.classList.add("is-open");
+      messageBackdrop.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+  }
+
+  function closeMessagePopup() {
+    if (!messageBackdrop) return;
+    messageBackdrop.classList.remove("is-open");
+    messageBackdrop.setAttribute("aria-hidden", "true");
+    if (!formBackdrop.classList.contains("is-open")) {
+      document.body.style.overflow = "";
+    }
+  }
+
+  const triggerSelectors = [
+    ".main-nav a[href='#contact']",
+    "#mobileNavDrawer a[href='#contact']",
+    ".site-footer a[href='#contact']",
+    ".site-footer a[href^='mailto:']"
+  ];
+
+  document.querySelectorAll(triggerSelectors.join(", ")).forEach((trigger) => {
+    trigger.addEventListener("click", (event) => {
+      event.preventDefault();
+      openFormPopup();
     });
+  });
+
+  if (formCloseBtn) {
+    formCloseBtn.addEventListener("click", closeFormPopup);
+  }
+
+  if (messageCloseBtn) {
+    messageCloseBtn.addEventListener("click", closeMessagePopup);
+  }
+
+  if (messageOkBtn) {
+    messageOkBtn.addEventListener("click", closeMessagePopup);
+  }
+
+  if (messageBackdrop && messageDialog) {
+    messageBackdrop.addEventListener("click", (event) => {
+      if (!messageDialog.contains(event.target)) {
+        closeMessagePopup();
+      }
+    });
+  }
+
+  function validateForm() {
+    clearErrors();
+    let isValid = true;
+    let firstInvalid = null;
+
+    const nameVal = nameInput ? nameInput.value.trim() : "";
+    const numberVal = numberInput ? numberInput.value.trim() : "";
+    const emailVal = emailInput ? emailInput.value.trim() : "";
+    const dateVal = dateInput ? dateInput.value.trim() : "";
+
+    if (!nameVal) {
+      setFieldError(nameInput, errorName, "Please fill in your name.");
+      isValid = false;
+      if (!firstInvalid) firstInvalid = nameInput;
+    } else if (!/^[A-Za-z][A-Za-z\s.'-]{1,79}$/.test(nameVal)) {
+      setFieldError(
+        nameInput,
+        errorName,
+        "Name must be at least 2 characters and contain only letters and spaces."
+      );
+      isValid = false;
+      if (!firstInvalid) firstInvalid = nameInput;
+    }
+
+    const digitsOnly = numberVal.replace(/\D/g, "");
+    if (!numberVal) {
+      setFieldError(numberInput, errorNumber, "Please fill in your phone number.");
+      isValid = false;
+      if (!firstInvalid) firstInvalid = numberInput;
+    } else if (!/^[+]?[0-9\s\-()]{7,20}$/.test(numberVal) || digitsOnly.length < 7 || digitsOnly.length > 15) {
+      setFieldError(
+        numberInput,
+        errorNumber,
+        "Enter a valid phone number containing 7 to 15 digits."
+      );
+      isValid = false;
+      if (!firstInvalid) firstInvalid = numberInput;
+    }
+
+    if (!emailVal) {
+      setFieldError(emailInput, errorEmail, "Please fill in your email address.");
+      isValid = false;
+      if (!firstInvalid) firstInvalid = emailInput;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+      setFieldError(
+        emailInput,
+        errorEmail,
+        "Enter a valid email address (e.g. name@example.com)."
+      );
+      isValid = false;
+      if (!firstInvalid) firstInvalid = emailInput;
+    }
+
+    if (!dateVal) {
+      setFieldError(dateInput, errorDate, "Please select a date.");
+      isValid = false;
+      if (!firstInvalid) firstInvalid = dateInput;
+    } else if (!/^\d{4}-\d{2}-\d{2}$/.test(dateVal) || Number.isNaN(Date.parse(dateVal))) {
+      setFieldError(dateInput, errorDate, "Please choose a valid date.");
+      isValid = false;
+      if (!firstInvalid) firstInvalid = dateInput;
+    }
+
+    if (!isValid && firstInvalid) {
+      firstInvalid.focus();
+    }
+
+    return { isValid, nameVal, dateVal };
+  }
+
+  [
+    [nameInput, errorName],
+    [numberInput, errorNumber],
+    [emailInput, errorEmail],
+    [dateInput, errorDate]
+  ].forEach(([input, errorEl]) => {
+    if (!input) return;
+    input.addEventListener("input", () => {
+      input.classList.remove("is-invalid");
+      if (errorEl) errorEl.textContent = "";
+    });
+    input.addEventListener("change", () => {
+      input.classList.remove("is-invalid");
+      if (errorEl) errorEl.textContent = "";
+    });
+  });
+
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const result = validateForm();
+    if (!result.isValid) return;
+
+    contactForm.reset();
+    clearErrors();
+    closeFormPopup();
+    openMessagePopup(result.nameVal, result.dateVal);
+  });
 })();
