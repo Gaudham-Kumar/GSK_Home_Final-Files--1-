@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 40 40">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        fill: url(#Degradado_sin_nombre_10);
+      }
+    </style>
+    <linearGradient id="Degradado_sin_nombre_10" data-name="Degradado sin nombre 10" x1="34.1421" y1="5.8579" x2="5.8579" y2="34.1421" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#007bb8"/>
+      <stop offset="1" stop-color="#0044e9"/>
+    </linearGradient>
+  </defs>
+  <circle class="cls-2" cx="20" cy="20" r="20"/>
+  <path class="cls-1" d="m11.6126,16.2752h3.8736v12.4433h-3.8736v-12.4433Zm1.9374-6.1834c1.2387,0,2.2425,1.005,2.2425,2.241,0,1.2378-1.0037,2.2442-2.2425,2.2442-1.2419,0-2.2455-1.0065-2.2455-2.2442,0-1.236,1.0036-2.241,2.2455-2.241"/>
+  <path class="cls-1" d="m17.913,16.2752h3.71v1.702h.0507c.5173-.9792,1.7789-2.0101,3.6626-2.0101,3.9159,0,4.638,2.5754,4.638,5.9267v6.8246h-3.865v-6.0496c0-1.4442-.0282-3.2998-2.0102-3.2998-2.0133,0-2.3204,1.5718-2.3204,3.1944v6.1551h-3.8657v-12.4433Z"/>
+</svg>

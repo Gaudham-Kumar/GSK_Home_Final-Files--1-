@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GSK Synergy — Save The Nature</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="Images/SVGs/Menu_H.svg">
+  <link rel="apple-touch-icon" href="Images/SVGs/Menu_H.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="project-responsive.css">
+</head>
+<body>
+  <div class="viewport-shell">
+    <section class="home-hero" id="home" aria-label="Home Hero Section">
+      <!-- Full uncropped background image inside 1520x730 -->
+      <img
+        src="Images/Banner.jpg"
+        alt="Solar Panel background"
+        class="hero-bg-img"
+      >
+
+      <!-- Centered locked container -->
+      <div class="hero-container">
+        <!-- Top Navigation Bar -->
+        <header class="hero-header">
+          <a
+            href="#home"
+            class="brand-lockup"
+            aria-label="GSK Synergy Home"
+            data-tooltip="GSK Synergy"
+            title="GSK Synergy"
+          >
+            <img src="Images/SVGs/H_W_Logo.png" alt="GSK Synergy — Save the Nature" class="brand-logo">
+          </a>
+
+          <nav class="main-nav" aria-label="Primary Navigation">
+            <ul class="nav-list">
+              <li class="nav-item is-active">
+                <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="nav-flame">
+                <a href="#home" class="nav-link">Home</a>
+              </li>
+              <li class="nav-item">
+                <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="nav-flame">
+                <a href="..Home/index.html#about" class="nav-link">About Us</a>
+              </li>
+              <li class="nav-item">
+                <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="nav-flame">
+                <a href="..Home/index.html#services" class="nav-link">Services</a>
+              </li>
+              <li class="nav-item">
+                <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="nav-flame">
+                <a href="projects.html" class="nav-link">Projects</a>
+              </li>
+              <li class="nav-item">
+                <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="nav-flame">
+                <a href="#contact" class="nav-link">Contact Us</a>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="social-links" role="group" aria-label="Social Media Links">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+              <img src="Images/SVGs/Social_Icons%20(1).svg" alt="Facebook" class="social-icon">
+            </a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Linked-In">
+              <img src="Images/SVGs/Social_Icons%20(2).svg" alt="LinkedIn" class="social-icon">
+            </a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+              <img src="Images/SVGs/Social_Icons%20(3).svg" alt="Instagram" class="social-icon">
+            </a>
+          </div>
+
+          <button
+            type="button"
+            class="mobile-menu-toggle"
+            aria-label="Open Navigation Menu"
+            aria-expanded="false"
+            aria-controls="mobileNavDrawer"
+          >
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </header>
+
+        
+      </div>
+    </section>
+
+    <div class="mobile-nav-backdrop" id="mobileNavBackdrop" hidden></div>
+    <aside
+      class="mobile-nav-drawer"
+      id="mobileNavDrawer"
+      aria-label="Mobile Navigation Drawer"
+      aria-hidden="true"
+    >
+      <div class="mobile-drawer-header">
+        <a
+          href="#home"
+          class="mobile-drawer-logo-link"
+          aria-label="GSK Synergy Home"
+          data-tooltip="GSK Synergy"
+          title="GSK Synergy"
+        >
+          <img src="Images/SVGs/F_Logo.svg" alt="GSK Synergy — Save the Nature" class="mobile-drawer-logo">
+        </a>
+        <button
+          type="button"
+          class="mobile-menu-close"
+          id="mobileMenuClose"
+          aria-label="Close Navigation Menu"
+        >
+          &times;
+        </button>
+      </div>
+
+      <nav class="mobile-drawer-nav" aria-label="Mobile Menu Links">
+        <ul class="mobile-nav-list">
+          <li class="mobile-nav-item is-active">
+            <a href="#home" class="mobile-nav-link">
+              <span class="mobile-nav-link-inner">
+                <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="mobile-nav-flame">
+                <span>Home</span>
+              </span>
+            </a>
+          </li>
+          <li class="mobile-nav-item">
+            <a href="..Home/index.html#about" class="mobile-nav-link">
+              <span class="mobile-nav-link-inner">
+                <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="mobile-nav-flame">
+                <span>About Us</span>
+              </span>
+            </a>
+          </li>
+          <li class="mobile-nav-item">
+            <a href="..Home/index.html#services" class="mobile-nav-link">
+              <span class="mobile-nav-link-inner">
+                <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="mobile-nav-flame">
+                <span>Services</span>
+              </span>
+            </a>
+          </li>
+          <li class="mobile-nav-item">
+            <a href="projects.html" class="mobile-nav-link">
+              <span class="mobile-nav-link-inner">
+                <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="mobile-nav-flame">
+                <span>Projects</span>
+              </span>
+            </a>
+          </li>
+          <li class="mobile-nav-item">
+            <a href="#contact" class="mobile-nav-link">
+              <span class="mobile-nav-link-inner">
+                <img src="Images/SVGs/Menu_H.svg" alt="" aria-hidden="true" class="mobile-nav-flame">
+                <span>Contact Us</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="mobile-drawer-section">
+        <h2 class="mobile-drawer-heading">Follow Us</h2>
+        <div class="mobile-social-links" role="group" aria-label="Mobile Social Media Links">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+            <img src="Images/SVGs/Social_Icons%20(1).svg" alt="Facebook" class="social-icon">
+          </a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Linked-In">
+            <img src="Images/SVGs/Social_Icons%20(2).svg" alt="LinkedIn" class="social-icon">
+          </a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+            <img src="Images/SVGs/Social_Icons%20(3).svg" alt="Instagram" class="social-icon">
+          </a>
+        </div>
+      </div>
+
+      <div class="mobile-drawer-section mobile-get-in-touch">
+        <h2 class="mobile-drawer-heading">Get in Touch</h2>
+
+        <div class="mobile-touch-item">
+          <span class="mobile-touch-label">Address</span>
+          <p class="mobile-touch-value">
+            519 Balestier Road,<br>
+            #04-02 Le Shantier,<br>
+            Singapore 329852
+          </p>
+        </div>
+
+        <div class="mobile-touch-item">
+          <span class="mobile-touch-label">Email</span>
+          <a href="mailto:gsks@gsk-synergy.com" class="mobile-touch-value">
+            gsks@gsk-synergy.com
+          </a>
+        </div>
+
+        <div class="mobile-touch-item">
+          <span class="mobile-touch-label">Phone</span>
+          <a href="tel:+6563271158" class="mobile-touch-value">
+            +65 6327 1158
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    
+
+    <footer class="site-footer" id="contact">
+      <img
+        src="Images/Footer_BG.jpg"
+        alt=""
+        aria-hidden="true"
+        class="footer-bg-img"
+      >
+      <div class="footer-bg-overlay" aria-hidden="true"></div>
+
+      <div class="footer-container">
+        <div class="footer-main-grid">
+          <!-- Left Logo Column -->
+          <div class="footer-brand-col">
+            <a
+              href="#top"
+              class="footer-logo-link"
+              aria-label="GSK Synergy Home"
+              data-tooltip="GSK Synergy"
+              title="GSK Synergy"
+            >
+              <img
+                src="Images/SVGs/F_Logo.svg"
+                alt="GSK Synergy - Save the Nature"
+                class="footer-logo-img"
+              >
+            </a>
+          </div>
+
+          <!-- Quick Links Column -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Quick Links</h3>
+            <ul class="footer-links-list">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="projects.html">Projects</a></li>
+              <li><a href="#contact">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Info Column -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Contact Info</h3>
+            <div class="footer-contact-group">
+              <span class="footer-contact-label">Phone</span>
+              <a href="tel:+6563271158" class="footer-contact-value">+65 6327 1158</a>
+            </div>
+            <div class="footer-contact-group">
+              <span class="footer-contact-label">Email</span>
+              <a href="mailto:gsks@gsk-synergy.com" class="footer-contact-value">
+                gsks@gsk-synergy.com
+              </a>
+            </div>
+          </div>
+
+          <!-- Address Column -->
+          <div class="footer-col footer-address-col">
+            <h3 class="footer-heading footer-heading-spacer" aria-hidden="true">&nbsp;</h3>
+            <div class="footer-contact-group">
+              <span class="footer-contact-label">Address</span>
+              <p class="footer-contact-value">
+                519 Balestier Road,<br>
+                #04-02 Le Shantier,<br>
+                Singapore 329852
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom-bar">
+          <div class="footer-bottom-inner">
+            <p class="footer-copyright">
+              Copyrights &copy; 2023. GSK Synergy Pte. Ltd. All Rights Reserved.
+            </p>
+            <p class="footer-credit">
+              Designed &amp; Developed by Subraa
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Left-Pinned Floating Action Rail -->
+    <!-- WhatsApp Icon (Left Side) -->
+    <div class="floating-whatsapp-rail" role="group" aria-label="WhatsApp Quick Contact">
+      <a
+        href="https://wa.me/6563271158"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="floating-rail-btn is-whatsapp"
+        aria-label="Chat on WhatsApp"
+        title="Chat on WhatsApp"
+      >
+        <svg viewBox="0 0 40 40" class="whatsapp-brand-svg" aria-hidden="true">
+          <circle cx="20" cy="20" r="20" fill="#25D366" />
+          <path
+            fill="#FFFFFF"
+            d="M20.04 9.5c-5.77 0-10.45 4.65-10.45 10.38 0 1.83.48 3.62 1.4 5.2L9.5 30.5l5.55-1.45a10.46 10.46 0 0 0 4.99 1.27h.01c5.77 0 10.45-4.65 10.45-10.38 0-2.77-1.09-5.38-3.06-7.34A10.38 10.38 0 0 0 20.04 9.5zm0 19.07h-.01a8.68 8.68 0 0 1-4.42-1.21l-.32-.19-3.29.86.88-3.2-.21-.33a8.63 8.63 0 0 1-1.33-4.62c0-4.78 3.92-8.67 8.74-8.67 2.34 0 4.53.9 6.18 2.54a8.6 8.6 0 0 1 2.56 6.14c0 4.78-3.92 8.67-8.74 8.67zm4.79-6.5c-.26-.13-1.55-.76-1.79-.85-.24-.09-.42-.13-.59.13-.18.26-.68.85-.84 1.02-.15.18-.31.2-.57.07-.26-.13-1.11-.41-2.11-1.29-.78-.69-1.3-1.55-1.45-1.81-.15-.26-.02-.4.11-.53.12-.12.26-.31.4-.47.13-.15.18-.26.26-.44.09-.18.04-.33-.02-.46-.07-.13-.59-1.42-.81-1.95-.21-.51-.43-.44-.59-.45h-.5c-.18 0-.46.07-.7.33-.24.26-.92.89-.92 2.18 0 1.28.94 2.52 1.07 2.7.13.18 1.85 2.82 4.48 3.96.63.27 1.12.43 1.5.55.63.2 1.2.17 1.65.1.5-.07 1.55-.63 1.77-1.24.22-.61.22-1.13.15-1.24-.06-.11-.24-.18-.5-.31z"
+          />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Social Icons (Right Side Center) -->
+    <div class="floating-right-socials" role="group" aria-label="Social Media Links">
+      <a
+        href="https://www.facebook.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="floating-rail-btn"
+        aria-label="GSK Synergy on Facebook"
+        title="Facebook"
+      >
+        <img src="Images/SVGs/Social_Icons%20(1).svg" alt="Facebook" class="floating-rail-icon">
+      </a>
+
+      <a
+        href="https://www.linkedin.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="floating-rail-btn"
+        aria-label="GSK Synergy on LinkedIn"
+        title="LinkedIn"
+      >
+        <img src="Images/SVGs/Social_Icons%20(2).svg" alt="LinkedIn" class="floating-rail-icon">
+      </a>
+
+      <a
+        href="https://www.instagram.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="floating-rail-btn"
+        aria-label="GSK Synergy on Instagram"
+        title="Instagram"
+      >
+        <img src="Images/SVGs/Social_Icons%20(3).svg" alt="Instagram" class="floating-rail-icon">
+      </a>
+    </div>
+
+    <!-- Top-to-Bottom / Scroll-to-Top Button (Bottom-Right Corner) -->
+    <button
+      type="button"
+      class="floating-rail-btn is-scroll-top is-hidden"
+      id="scrollTopBtn"
+      aria-label="Scroll back to top"
+      title="Back to Top"
+    >
+      <svg viewBox="0 0 24 24" class="scroll-top-svg" aria-hidden="true">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M12 19V5M12 5l-6 6M12 5l6 6"
+        />
+      </svg>
+    </button>
+
+    <!-- Contact Form Popup Modal (Closes ONLY via Close button) -->
+    <div
+      class="contact-popup-backdrop"
+      id="contactFormBackdrop"
+      aria-hidden="true"
+    >
+      <div
+        class="contact-popup-dialog"
+        id="contactFormDialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contactPopupTitle"
+      >
+        <button
+          type="button"
+          class="contact-popup-close"
+          id="contactFormClose"
+          aria-label="Close Contact Form"
+        >
+          &times;
+        </button>
+
+        <h2 class="contact-popup-heading" id="contactPopupTitle">Get in Touch</h2>
+        <p class="contact-popup-subheading">
+          Share your project details and preferred date, and our team will reach out shortly.
+        </p>
+
+        <form class="contact-popup-form" id="gskContactForm" novalidate>
+          <div class="contact-field-group">
+            <label for="contactName" class="contact-field-label">Name</label>
+            <input
+              type="text"
+              id="contactName"
+              name="name"
+              class="contact-field-input"
+              placeholder="Enter your full name"
+              autocomplete="name"
+            >
+            <span class="contact-field-error" id="errorName" role="alert"></span>
+          </div>
+
+          <div class="contact-field-group">
+            <label for="contactNumber" class="contact-field-label">Number</label>
+            <input
+              type="tel"
+              id="contactNumber"
+              name="number"
+              class="contact-field-input"
+              placeholder="Enter your phone number (e.g. +65 6327 1158)"
+              autocomplete="tel"
+            >
+            <span class="contact-field-error" id="errorNumber" role="alert"></span>
+          </div>
+
+          <div class="contact-field-group">
+            <label for="contactEmail" class="contact-field-label">Email</label>
+            <input
+              type="email"
+              id="contactEmail"
+              name="email"
+              class="contact-field-input"
+              placeholder="Enter your email address"
+              autocomplete="email"
+            >
+            <span class="contact-field-error" id="errorEmail" role="alert"></span>
+          </div>
+
+          <div class="contact-field-group">
+            <label for="contactDate" class="contact-field-label">Date</label>
+            <div class="contact-date-wrapper">
+              <input
+                type="date"
+                id="contactDate"
+                name="date"
+                class="contact-field-input contact-date-input"
+              >
+            </div>
+            <span class="contact-field-error" id="errorDate" role="alert"></span>
+          </div>
+
+          <button type="submit" class="contact-popup-submit" id="contactFormSubmit">
+            <span>Submit</span>
+            <span aria-hidden="true">&gt;</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Submission Message Popup (Closes via Close button OR clicking outside) -->
+    <div
+      class="contact-message-backdrop"
+      id="contactMessageBackdrop"
+      aria-hidden="true"
+    >
+      <div
+        class="contact-message-dialog"
+        id="contactMessageDialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contactMessageTitle"
+      >
+        <button
+          type="button"
+          class="contact-popup-close"
+          id="contactMessageClose"
+          aria-label="Close Message Popup"
+        >
+          &times;
+        </button>
+
+        <h3 class="contact-message-heading" id="contactMessageTitle">Request Submitted</h3>
+        <p class="contact-message-text" id="contactMessageText">
+          Thank you for contacting GSK Synergy. We have received your details and preferred date.
+        </p>
+        <button type="button" class="contact-message-ok-btn" id="contactMessageOkBtn">
+          Done
+        </button>
+      </div>
+    </div>
+    
+  </div>
+
+  <script src="project.js"></script>
+</body>
+</html>
