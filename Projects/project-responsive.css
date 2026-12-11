@@ -1,0 +1,502 @@
+/* =========================================
+   DESKTOP & MOBILE NAV HOVER / ACTIVE / CLICK STATES
+========================================= */
+
+/* Desktop nav:
+   - Hover: color changes to red only (no flame icon on non-active links)
+   - Active & Click: shows flame icon + red color + bold (600) matching original active style */
+.main-nav .nav-item:hover .nav-flame {
+  opacity: 0;
+  transform: scale(0);
+}
+
+.main-nav .nav-item.is-active:hover .nav-flame {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.main-nav .nav-item.is-active .nav-flame,
+.main-nav .nav-item .nav-link:active ~ .nav-flame {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Over the banner: active link is white and bold */
+.main-nav .nav-item.is-active .nav-link {
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+/* Hover & click: red */
+.main-nav .nav-item:hover .nav-link,
+.main-nav .nav-item .nav-link:active {
+  color: var(--color-red-primary);
+}
+
+/* Scrolled (white navbar): blue links, red on hover & active */
+.hero-header.is-scrolled .main-nav .nav-link {
+  color: var(--color-ink);
+}
+
+.hero-header.is-scrolled .main-nav .nav-item:hover .nav-link,
+.hero-header.is-scrolled .main-nav .nav-item.is-active .nav-link {
+  color: var(--color-red-primary);
+}
+
+/* Mobile nav:
+   - Hover: row highlight + shows flame icon to the left of the link
+   - Active & Click: shows flame icon to the left + red color + bold + darker/distinct background */
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  font-family: var(--font-poppins);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--color-white);
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease, font-weight 0.2s ease;
+}
+
+.mobile-nav-link-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobile-nav-flame {
+  width: 16px;
+  height: 18px;
+  object-fit: contain;
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-6px) scale(0.8);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  pointer-events: none;
+}
+
+.mobile-nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ff6b70;
+  padding-left: 18px;
+}
+
+.mobile-nav-link:hover .mobile-nav-flame {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.mobile-nav-item.is-active .mobile-nav-link,
+.mobile-nav-link:active {
+  background-color: #08153b;
+  color: var(--color-red-primary);
+  font-weight: 600;
+  padding-left: 18px;
+}
+
+.mobile-nav-item.is-active .mobile-nav-link .mobile-nav-flame,
+.mobile-nav-link:active .mobile-nav-flame {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+/* =========================================
+   INDIA PROJECTS — SCREENS NARROWER THAN 1440px
+========================================= */
+@media (max-width: 1439.98px) {
+  .india-projects-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    height: auto;
+    min-height: 0;
+  }
+
+  .india-projects-media-col {
+    width: 100%;
+    min-height: 600px;
+  }
+
+  .india-projects-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+  }
+
+  .india-projects-content-col {
+    padding: 56px 80px 56px 40px;
+  }
+
+  .india-project-item {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   TABLET & SMALL DESKTOP (<= 1400px)
+========================================= */
+@media (max-width: 1400px) {
+  .footer-container,
+  .footer-bottom-inner {
+    width: 100%;
+    min-width: 0;
+    max-width: 1320px;
+  }
+
+  .hero-container {
+    max-width: 1320px;
+    padding: 18px 36px 40px;
+  }
+
+  .hero-banner-content {
+    margin-right: 0;
+  }
+
+  .main-nav {
+    margin-left: 24px;
+  }
+
+  .nav-list {
+    gap: 44px;
+  }
+
+  .social-links {
+    left: 0;
+    margin-top: 0;
+  }
+
+  .site-footer {
+    left: 0;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .footer-container {
+    padding: 0 40px;
+  }
+
+  .footer-main-grid {
+    gap: 36px;
+    justify-content: space-between;
+  }
+
+  .footer-logo-link {
+    top: 0;
+  }
+
+  .footer-logo-img {
+    width: auto;
+    max-width: 220px;
+    height: 160px;
+  }
+
+  .footer-bottom-bar {
+    width: 100%;
+    left: 0;
+    transform: none;
+  }
+
+  .footer-bottom-inner {
+    padding: 0 40px;
+  }
+
+  .floating-whatsapp-rail {
+    left: 14px;
+  }
+
+  .floating-right-socials {
+    left: auto;
+    right: 14px;
+  }
+
+  .floating-rail-btn.is-scroll-top {
+    left: auto;
+    right: 14px;
+    bottom: 20px;
+  }
+}
+
+/* =========================================
+   BELOW 1200PX — HAMBURGER MENU
+========================================= */
+@media (max-width: 1199.98px) {
+  .hero-container {
+    padding: 16px 28px 24px;
+  }
+
+  .brand-logo {
+    height: 112px;
+  }
+
+  .main-nav,
+  .hero-header > .social-links {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+}
+
+/* =========================================
+   TABLET (<= 1024px)
+========================================= */
+@media (max-width: 1024px) {
+  .hero-page-title {
+    font-size: 40px;
+  }
+
+  /* Project sections stack into one column */
+  .current-projects-section {
+    padding: 64px 32px;
+  }
+
+  .current-projects-container,
+  .india-projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .current-projects-container {
+    gap: 40px;
+  }
+
+  .current-projects-media-col {
+    justify-content: center;
+  }
+
+  .india-projects-media-col {
+    height: 420px;
+    min-height: 0;
+  }
+
+  .india-projects-content-col {
+    padding: 56px 32px;
+  }
+
+  .india-projects-content-inner {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .india-projects-heading {
+    font-size: 40px;
+  }
+
+  /* Footer Section */
+  .site-footer {
+    padding: 64px 0 24px;
+  }
+
+  .footer-container {
+    padding: 0 32px;
+  }
+
+  .footer-main-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    padding-bottom: 40px;
+  }
+
+  .footer-logo-img {
+    max-width: 200px;
+    height: 130px;
+  }
+
+  .footer-bottom-inner {
+    padding: 0 32px;
+  }
+}
+
+/* =========================================
+   MOBILE (<= 640px)
+========================================= */
+@media (max-width: 640px) {
+  :root {
+    --hero-height: 360px;
+  }
+
+  .hero-page-title {
+    font-size: 32px;
+  }
+
+  .current-projects-heading {
+    font-size: 30px;
+  }
+
+  .hero-container {
+    padding: 14px 20px 20px;
+  }
+
+  .brand-logo {
+    height: 84px;
+  }
+
+  .mobile-menu-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero-breadcrumb {
+    font-size: 15px;
+  }
+
+  /* Project sections */
+  .current-projects-section {
+    padding: 52px 20px;
+  }
+
+  .india-projects-media-col {
+    height: 260px;
+  }
+
+  .india-projects-content-col {
+    padding: 48px 20px;
+  }
+
+  .india-projects-heading {
+    font-size: 32px;
+    text-align: left;
+  }
+
+  .india-projects-subtitle,
+  .india-project-item {
+    font-size: 15px;
+    text-align: left;
+  }
+
+  .india-projects-list {
+    gap: 22px;
+  }
+
+  /* Footer Section */
+  .site-footer {
+    padding: 52px 0 20px;
+  }
+
+  .footer-container {
+    padding: 0 20px;
+  }
+
+  .footer-main-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 32px;
+  }
+
+  .footer-heading-spacer {
+    display: none;
+  }
+
+  .footer-logo-img {
+    max-width: 180px;
+    height: 110px;
+  }
+
+  .footer-bottom-inner {
+    padding: 0 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .floating-whatsapp-rail {
+    left: 10px;
+    padding: 5px;
+    border-radius: 10px;
+  }
+
+  .floating-right-socials {
+    right: 10px;
+    gap: 6px;
+    padding: 6px 5px;
+    border-radius: 10px;
+  }
+
+  .floating-rail-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .floating-rail-icon {
+    width: 17px;
+    height: 17px;
+  }
+
+  .floating-rail-btn.is-scroll-top {
+    right: 10px;
+    bottom: 14px;
+  }
+
+  .scroll-top-svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .contact-popup-dialog {
+    padding: 30px 20px 24px;
+  }
+
+  .contact-popup-heading {
+    font-size: 23px;
+  }
+}
+
+
+/* =====================================================
+   NAVBAR — EQUAL LEFT AND RIGHT BELOW FULL DESKTOP
+===================================================== */
+
+@media (max-width: 1519.98px) {
+  /* White background is centred on the navbar and spans the screen */
+  .hero-header.is-fixed-navbar::before {
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+  }
+
+  /* Remove the desktop nudge that made the left gap smaller */
+  .hero-header .brand-lockup {
+    margin-left: 0;
+  }
+}
+
+/* 1401px - 1519px: the 1520px desktop layout is wider than the screen,
+   so give the navbar its own equal side gaps.
+   !important is needed because project.js sets left and width inline. */
+@media (min-width: 1400.02px) and (max-width: 1519.98px) {
+  .hero-header.is-fixed-navbar {
+    left: 40px !important;
+    width: calc(100% - 80px) !important;
+  }
+
+  .hero-header .social-links {
+    left: 0;
+  }
+}
+
+/* =====================================================
+   DESKTOP NAVBAR — SPACING FOR FIVE LINKS (>= 1200px)
+===================================================== */
+
+@media (min-width: 1200px) {
+  .main-nav {
+    margin-left: 24px;
+  }
+
+  .nav-list {
+    gap: 56px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1400px) {
+  .main-nav {
+    margin-left: 0;
+  }
+
+  /* 24px at 1200px, growing to 40px at 1360px and wider */
+  .nav-list {
+    gap: clamp(24px, calc(10vw - 96px), 40px);
+  }
+}

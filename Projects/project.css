@@ -7,7 +7,7 @@
   --color-white: #ffffff;
   --color-ink: #121a69;
   --container-width: 1520px;
-  --hero-height: 50vh;
+  --hero-height: 420px;
 }
 
 *,
@@ -36,12 +36,12 @@ body {
   background-color: #ffffff;
 }
 
-/* Half-screen hero section */
+/* Hero section: fixed height */
 .home-hero {
   position: relative;
   width: 100%;
   height: var(--hero-height);
-  min-height: 300px;
+  min-height: var(--hero-height);
   max-height: var(--hero-height);
   overflow: hidden;
   display: flex;
@@ -77,48 +77,23 @@ body {
   pointer-events: none;
 }
 
-/* Hero stage container */
+/* Hero stage container — same navbar spacing as the home page */
 .hero-container {
   position: relative;
   z-index: 1;
   width: min(100%, var(--container-width));
-  height: 100%;
-  padding: 12px 48px 28px;
+  padding: 18px 64px 44px 44px;
   display: flex;
   flex-direction: column;
 }
 
-/* Header & Sticky Scroll State */
+/* Header */
 .hero-header {
-  position: relative;
-  width: 100%;
-  z-index: 1100;
-  background: transparent;
-  transition: background-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.hero-header.is-sticky {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  background-color: rgba(9, 28, 74, 0.96);
-  box-shadow: 0 6px 20px rgba(6, 16, 46, 0.35);
-  backdrop-filter: blur(6px);
-}
-
-.hero-header-inner {
-  width: min(100%, var(--container-width));
-  margin: 0 auto;
-  padding: 6px 48px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-}
-
-.hero-header:not(.is-sticky) .hero-header-inner {
-  padding: 0;
+  background: transparent;
 }
 
 .brand-lockup {
@@ -126,17 +101,24 @@ body {
   align-items: center;
   text-decoration: none;
   flex-shrink: 0;
+  margin-left: -6px;
+  margin-top: -2px;
 }
 
 .brand-logo {
   height: 163px;
   width: auto;
   display: block;
-  transition: height 0.22s ease;
 }
 
-.hero-header.is-sticky .brand-logo {
-  height: 60px;
+/* White logo over the banner, colour logo on the white scrolled navbar */
+.brand-logo-color,
+.hero-header.is-scrolled .brand-logo-light {
+  display: none;
+}
+
+.hero-header.is-scrolled .brand-logo-color {
+  display: block;
 }
 
 /* Navigation */
@@ -206,7 +188,7 @@ body {
 
 /* Hero Banner Center Title & Breadcrumb */
 .hero-banner-content {
-  margin: auto 0;
+  margin: auto -20px auto 0;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -216,15 +198,15 @@ body {
 
 .hero-page-title {
   font-family: var(--font-poppins);
-  font-size: clamp(28px, 3.2vw, 44px);
-  font-weight: 700;
+  font-size: 48px;
+  font-weight: 600;
   line-height: 1.2;
   color: var(--color-white);
 }
 
 .hero-breadcrumb {
   font-family: var(--font-poppins);
-  font-size: 13px;
+  font-size: 18px;
   font-weight: 400;
   color: rgba(255, 255, 255, 0.9);
   display: inline-flex;
@@ -542,7 +524,7 @@ a.mobile-touch-value:hover {
 
 .current-projects-heading {
   font-family: var(--font-poppins);
-  font-size: clamp(28px, 2.5vw, 38px);
+  font-size: 38px;
   font-weight: 600;
   line-height: 1.2;
   color: #2f3e4d;
@@ -1406,4 +1388,267 @@ a.footer-contact-value:hover {
 .contact-message-ok-btn:hover {
   background-color: var(--color-red-primary);
   transform: translateY(-1px);
+}
+
+
+/* =====================================================
+   BANNER ANIMATIONS — SAME STYLE AS HOME HERO
+===================================================== */
+.hero-bg-img {
+    scale: 1;
+    transform-origin: center center;
+    animation: heroBackgroundZoom 18s ease-in-out infinite alternate;
+    will-change: scale;
+}
+
+@keyframes heroBackgroundZoom {
+    from {
+        scale: 1;
+    }
+
+    to {
+        scale: 1.055;
+    }
+}
+
+.hero-page-title {
+  animation: heroHeadingReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.hero-breadcrumb {
+  animation: heroHeadingReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both;
+}
+
+@keyframes heroHeadingReveal {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 5. NAVBAR — FIXED POSITION AND SMOOTH APPEARANCE */
+
+.hero-header.is-fixed-navbar {
+    position: fixed;
+    z-index: 1300;
+    isolation: isolate;
+    box-sizing: border-box;
+    transition: top 0.35s ease;
+}
+
+/* Full-width background appears after scrolling */
+
+.hero-header.is-fixed-navbar::before {
+    content: "";
+    position: absolute;
+    top: -18px;
+    left: -3.1%;
+    width: min(100vw, var(--container-width));
+    height: calc(100% + 36px);
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 8px 25px rgba(15, 28, 65, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+    z-index: -1;
+}
+
+.hero-header.is-fixed-navbar.is-scrolled::before {
+    opacity: 1;
+}
+
+/* Keep the original navbar content above its background */
+
+.hero-header.is-fixed-navbar > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* 6. NAVBAR SOCIAL ICONS — SMOOTH HOVER */
+
+.hero-header .social-link {
+    transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.35s ease,
+        opacity 0.35s ease;
+}
+
+.hero-header .social-link:hover {
+    transform: translateY(-4px) scale(1.09);
+    filter: drop-shadow(0 5px 8px rgba(15, 28, 65, 0.22));
+    opacity: 1;
+}
+
+/* 7. WHATSAPP — GENTLE FLOATING EFFECT */
+
+.floating-whatsapp-rail .floating-rail-btn {
+    animation: whatsappGentleFloat 3.2s ease-in-out infinite;
+    will-change: translate;
+}
+
+@keyframes whatsappGentleFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -6px;
+    }
+}
+
+/* 8. ACCESSIBILITY — REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-bg-img,
+    .hero-page-title,
+    .hero-breadcrumb,
+    .floating-whatsapp-rail .floating-rail-btn {
+        animation: none !important;
+    }
+
+    .hero-header.is-fixed-navbar,
+    .hero-header.is-fixed-navbar::before,
+    .hero-header .social-link {
+        transition: none !important;
+    }
+}
+
+
+
+
+
+/* =====================================================
+   RIGHT-SIDE SOCIAL RAIL — FLOATING ANIMATION
+   Facebook + LinkedIn + Instagram
+===================================================== */
+
+.floating-right-socials .floating-rail-btn {
+    animation: rightSocialFloat 3s ease-in-out infinite;
+    will-change: translate;
+}
+
+/* Stagger the movement */
+
+.floating-right-socials .floating-rail-btn:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.floating-right-socials .floating-rail-btn:nth-child(2) {
+    animation-delay: 0.35s;
+}
+
+.floating-right-socials .floating-rail-btn:nth-child(3) {
+    animation-delay: 0.7s;
+}
+
+/* Gentle vertical floating */
+
+@keyframes rightSocialFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -7px;
+    }
+}
+
+/* Keep floating independent of the existing hover effect */
+
+.floating-right-socials .floating-rail-btn:hover {
+    animation-play-state: paused;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-right-socials .floating-rail-btn {
+        animation: none !important;
+    }
+}
+
+/* =====================================================
+   SCROLL TO TOP — SHEEN + MICRO-LIFT
+===================================================== */
+.floating-rail-btn.is-scroll-top {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease;
+}
+
+/* Diagonal sheen sweep */
+.floating-rail-btn.is-scroll-top::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 80%
+  );
+  transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.floating-rail-btn.is-scroll-top:hover::before {
+  left: 135%;
+}
+
+/* Hover lift & shadow */
+.floating-rail-btn.is-scroll-top:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(14, 35, 92, 0.2);
+}
+
+.floating-rail-btn.is-scroll-top .scroll-top-svg {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floating-rail-btn.is-scroll-top:hover .scroll-top-svg {
+  transform: translateY(-3px);
+}
+
+/* Press feedback */
+.floating-rail-btn.is-scroll-top:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 3px 8px rgba(14, 35, 92, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-rail-btn.is-scroll-top,
+  .floating-rail-btn.is-scroll-top::before,
+  .floating-rail-btn.is-scroll-top .scroll-top-svg {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* =====================================================
+   FIXED PAGE WIDTH — SAME AS THE FOOTER
+   Sections stop growing at 1520px; zooming out only adds
+   space on both sides.
+===================================================== */
+
+.home-hero,
+.current-projects-section,
+.india-projects-section {
+  width: min(100%, var(--container-width));
+  margin-left: auto;
+  margin-right: auto;
 }

@@ -1,20 +1,3 @@
-/* =====================================================
-   GSK SYNERGY — STICKY NAVBAR ON SCROLL
-===================================================== */
-(() => {
-  const header = document.querySelector(".hero-header");
-  if (!header) return;
-
-  function updateStickyHeader() {
-    const isScrolled = window.scrollY > 40;
-    header.classList.toggle("is-sticky", isScrolled);
-  }
-
-  window.addEventListener("scroll", updateStickyHeader, { passive: true });
-  window.addEventListener("resize", updateStickyHeader, { passive: true });
-  updateStickyHeader();
-})();
-
 (function () {
   const toggleBtn = document.querySelector(".mobile-menu-toggle");
   const closeBtn = document.getElementById("mobileMenuClose");
@@ -25,21 +8,15 @@
   const allNavItems = document.querySelectorAll(".main-nav .nav-item");
   const mobileNavItems = document.querySelectorAll(".mobile-nav-item");
 
-  const sectionIds = ["#home", "#about", "#services", "#contact"];
-  const trackedSections = sectionIds
-    .map((id) => document.querySelector(id))
-    .filter(Boolean);
+  // This page is "Projects"; the footer is "Contact Us"
+  const pageHref = "project.html";
+  const footer = document.getElementById("contact");
 
-  let currentActiveHref = "projects.html";
   let scrollLockHref = null;
   let scrollLockTimer = null;
 
-  const projectsHref = "projects.html";
-  const isProjectsPage = /\/projects(\.html)?\/?$/.test(window.location.pathname) || true;
-
   function setActiveNavByHref(targetHref) {
-    if (!targetHref || (!targetHref.startsWith("#") && targetHref !== projectsHref)) return;
-    currentActiveHref = targetHref;
+    if (!targetHref) return;
 
     allNavItems.forEach((item) => {
       const link = item.querySelector("a[href]");
@@ -69,12 +46,6 @@
   }
 
   function syncActiveNavWithScroll() {
-    if (isProjectsPage) {
-      setActiveNavByHref(projectsHref);
-      return;
-    }
-
-    if (!trackedSections.length) return;
     if (scrollLockHref) {
       setActiveNavByHref(scrollLockHref);
       return;
@@ -82,31 +53,17 @@
 
     const header = document.querySelector(".hero-header");
     const headerOffset = header ? header.getBoundingClientRect().height + 24 : 110;
-    const scrollMarker = window.scrollY + Math.min(220, Math.max(110, headerOffset));
+    const marker = Math.min(220, Math.max(110, headerOffset));
 
     const nearBottom =
       window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
-    if (nearBottom) {
-      const lastSection = trackedSections[trackedSections.length - 1];
-      setActiveNavByHref(`#${lastSection.id}`);
-      return;
-    }
 
-    let activeSection = trackedSections[0];
+    // Contact Us becomes active only after the visitor scrolls to the footer
+    const atFooter =
+      footer && window.scrollY > 40 &&
+      (nearBottom || footer.getBoundingClientRect().top <= marker);
 
-    for (const section of trackedSections) {
-      const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-      if (scrollMarker >= sectionTop) {
-        activeSection = section;
-      } else {
-        break;
-      }
-    }
-
-    const nextHref = `#${activeSection.id}`;
-    if (nextHref !== currentActiveHref) {
-      setActiveNavByHref(nextHref);
-    }
+    setActiveNavByHref(atFooter ? "#contact" : pageHref);
   }
 
   desktopNavLinks.forEach((link) => {
@@ -170,7 +127,8 @@
     });
   });
 
-  drawer.querySelectorAll(`a[href="${projectsHref}"]`).forEach((link) => {
+  // Close the mobile menu when leaving for another page
+  drawer.querySelectorAll("a[href*='.html']").forEach((link) => {
     link.addEventListener("click", closeMenu);
   });
 
@@ -450,4 +408,114 @@ if (scrollTopBtn) {
     closeFormPopup();
     openMessagePopup(result.nameVal, result.dateVal);
   });
+})();
+
+
+/* =====================================================
+   GSK SYNERGY — RESPONSIVE STICKY NAVBAR
+   Keeps navbar aligned with its original container.
+   Automatically updates dimensions on browser zoom
+   and viewport resizing.
+===================================================== */
+
+(() => {
+
+    const header = document.querySelector(".hero-header");
+
+    if (!header) return;
+
+    const heroContainer = header.closest(".hero-container");
+
+    if (!heroContainer) return;
+
+    const originalRect = header.getBoundingClientRect();
+
+    const placeholder = document.createElement("div");
+
+    placeholder.className = "hero-header-placeholder";
+
+    placeholder.setAttribute("aria-hidden", "true");
+
+    Object.assign(placeholder.style, {
+        display: "block",
+        width: "auto",
+        height: `${originalRect.height}px`,
+        flex: "0 0 auto",
+        alignSelf: "stretch",
+        visibility: "hidden",
+        pointerEvents: "none"
+    });
+
+    header.parentNode.insertBefore(placeholder, header);
+
+    document.body.appendChild(header);
+
+    header.classList.add("is-fixed-navbar");
+
+    function syncPlaceholderHeight() {
+
+        const headerHeight = header.getBoundingClientRect().height;
+
+        if (headerHeight > 0) {
+
+            placeholder.style.height = `${headerHeight}px`;
+
+        }
+
+    }
+
+    function updateStickyNavbar() {
+
+        syncPlaceholderHeight();
+
+        const originalPosition = placeholder.getBoundingClientRect();
+
+        const isScrolled = window.scrollY > 40;
+
+        header.style.left = `${originalPosition.left}px`;
+        header.style.width = `${originalPosition.width}px`;
+        header.style.top = isScrolled
+            ? "0px"
+            : `${originalPosition.top}px`;
+
+        header.classList.toggle("is-scrolled", isScrolled);
+
+    }
+
+    let resizeFrame = null;
+
+    function handleResize() {
+
+        if (resizeFrame) {
+
+            cancelAnimationFrame(resizeFrame);
+
+        }
+
+        resizeFrame = requestAnimationFrame(() => {
+
+            updateStickyNavbar();
+
+            resizeFrame = null;
+
+        });
+
+    }
+
+    window.addEventListener("scroll", updateStickyNavbar, {
+        passive: true
+    });
+
+    window.addEventListener("resize", handleResize, {
+        passive: true
+    });
+
+    requestAnimationFrame(() => {
+
+        updateStickyNavbar();
+
+    });
+
+    window.addEventListener("load", updateStickyNavbar);
+
 })();
