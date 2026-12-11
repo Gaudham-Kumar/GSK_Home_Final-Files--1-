@@ -814,6 +814,52 @@ a.mobile-touch-value:hover {
   gap: 20px;
 }
 
+/* Varied widths & heights per gallery slot while staying aligned in rows */
+.gallery-bento-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.gallery-bento-grid .gallery-card[data-slot="0"] {
+  grid-column: span 4;
+  height: 280px;
+}
+
+.gallery-bento-grid .gallery-card[data-slot="1"] {
+  grid-column: span 8;
+  height: 280px;
+}
+
+.gallery-bento-grid .gallery-card[data-slot="2"] {
+  grid-column: span 3;
+  height: 220px;
+}
+
+.gallery-bento-grid .gallery-card[data-slot="3"] {
+  grid-column: span 5;
+  height: 220px;
+}
+
+.gallery-bento-grid .gallery-card[data-slot="4"] {
+  grid-column: span 4;
+  height: 220px;
+}
+
+.gallery-bento-grid .gallery-card[data-slot="5"] {
+  grid-column: span 6;
+  height: 250px;
+}
+
+.gallery-bento-grid .gallery-card[data-slot="6"] {
+  grid-column: span 6;
+  height: 250px;
+}
+
+.gallery-bento-grid .gallery-card[data-slot="7"] {
+  grid-column: span 12;
+  height: 240px;
+}
+
 .gallery-card {
   position: relative;
   width: 100%;
