@@ -1061,3 +1061,28 @@
     left: 0;
   }
 }
+
+/* =====================================================
+   DESKTOP NAVBAR — SPACING FOR FIVE LINKS (>= 1200px)
+===================================================== */
+
+@media (min-width: 1200px) {
+  .main-nav {
+    margin-left: 24px;
+  }
+
+  .nav-list {
+    gap: 56px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1400px) {
+  .main-nav {
+    margin-left: 0;
+  }
+
+  /* 24px at 1200px, growing to 40px at 1360px and wider */
+  .nav-list {
+    gap: clamp(24px, calc(10vw - 96px), 40px);
+  }
+}

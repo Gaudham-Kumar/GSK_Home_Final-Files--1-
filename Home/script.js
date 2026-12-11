@@ -17,8 +17,12 @@
   let scrollLockHref = null;
   let scrollLockTimer = null;
 
+  // Projects is a separate page, so it is active by page, not by scroll position
+  const projectsHref = "projects.html";
+  const isProjectsPage = /\/projects(\.html)?\/?$/.test(window.location.pathname);
+
   function setActiveNavByHref(targetHref) {
-    if (!targetHref || !targetHref.startsWith("#")) return;
+    if (!targetHref || (!targetHref.startsWith("#") && targetHref !== projectsHref)) return;
     currentActiveHref = targetHref;
 
     allNavItems.forEach((item) => {
@@ -49,6 +53,11 @@
   }
 
   function syncActiveNavWithScroll() {
+    if (isProjectsPage) {
+      setActiveNavByHref(projectsHref);
+      return;
+    }
+
     if (!trackedSections.length) return;
     if (scrollLockHref) {
       setActiveNavByHref(scrollLockHref);
@@ -144,6 +153,11 @@
       lockActiveDuringScroll(link.getAttribute("href"));
       closeMenu();
     });
+  });
+
+  // Close the mobile menu when leaving for the Projects page
+  drawer.querySelectorAll(`a[href="${projectsHref}"]`).forEach((link) => {
+    link.addEventListener("click", closeMenu);
   });
 
   document.addEventListener("keydown", (event) => {
