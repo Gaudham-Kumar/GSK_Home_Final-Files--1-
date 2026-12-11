@@ -300,6 +300,94 @@
 
 
 
+<section class="projects-gallery-section" id="projects-gallery" aria-label="Project Gallery">
+      <div class="projects-gallery-container">
+        <!-- Category Filter Tabs -->
+        <div class="gallery-filter-tabs" role="tablist" aria-label="Project Categories">
+          <button
+            type="button"
+            class="gallery-filter-btn is-active"
+            role="tab"
+            aria-selected="true"
+            data-category="marine"
+          >
+            Marine Projects
+          </button>
+          <button
+            type="button"
+            class="gallery-filter-btn"
+            role="tab"
+            aria-selected="false"
+            data-category="solar"
+          >
+            Solar Projects
+          </button>
+          <button
+            type="button"
+            class="gallery-filter-btn"
+            role="tab"
+            aria-selected="false"
+            data-category="other"
+          >
+            Other Projects
+          </button>
+        </div>
+
+        <!-- Gallery Items Grid (populated & paginated via JS) -->
+        <div class="gallery-bento-grid" id="galleryBentoGrid" aria-live="polite"></div>
+
+        <!-- Load More Button -->
+        <div class="gallery-load-more-wrap">
+          <button type="button" class="gallery-load-more-btn" id="galleryLoadMoreBtn">
+            <span class="load-more-spinner" aria-hidden="true"></span>
+            <span class="load-more-label">Load More &gt;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="project-lightbox" id="projectLightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Project Image Lightbox">
+      <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+
+      <div class="lightbox-shell">
+        <div class="lightbox-topbar">
+          <div class="lightbox-pagination" id="lightboxPagination">1 / 1</div>
+
+          <div class="lightbox-controls">
+            <button type="button" class="lightbox-action-btn" id="lightboxZoomOutBtn" aria-label="Zoom Out" title="Zoom Out">
+              &minus;
+            </button>
+            <span class="lightbox-zoom-readout" id="lightboxZoomReadout">100%</span>
+            <button type="button" class="lightbox-action-btn" id="lightboxZoomInBtn" aria-label="Zoom In" title="Zoom In">
+              &#43;
+            </button>
+            <button type="button" class="lightbox-action-btn lightbox-close-btn" id="lightboxCloseBtn" aria-label="Close Lightbox" title="Close">
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <div class="lightbox-stage">
+          <button type="button" class="lightbox-nav-btn lightbox-prev-btn" id="lightboxPrevBtn" aria-label="Previous Image" title="Previous">
+            &#8249;
+          </button>
+
+          <div class="lightbox-canvas" id="lightboxCanvas">
+            <img src="" alt="" id="lightboxImage" class="lightbox-image">
+          </div>
+
+          <button type="button" class="lightbox-nav-btn lightbox-next-btn" id="lightboxNextBtn" aria-label="Next Image" title="Next">
+            &#8250;
+          </button>
+        </div>
+
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+      </div>
+    </div>
+
+
+
     <footer class="site-footer" id="contact">
       <img
         src="Images/Footer_BG.jpg"

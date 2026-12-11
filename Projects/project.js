@@ -519,3 +519,282 @@ if (scrollTopBtn) {
     window.addEventListener("load", updateStickyNavbar);
 
 })();
+
+
+/* =====================================================
+   PROJECT GALLERY: FILTERS, LOAD MORE & LIGHTBOX
+===================================================== */
+(() => {
+  const galleryData = {
+    marine: [
+      {
+        src: "Images/Marine Projects (1).jpg",
+        title: "Offshore Marine Structural Inspection",
+        caption: "Marine Projects — Offshore platform inspection and safety compliance"
+      },
+      {
+        src: "Images/Marine Projects (2).jpg",
+        title: "Heavy Marine Crane & Vessel Yard",
+        caption: "Marine Projects — Heavy-lift marine vessel assembly and yard operations"
+      },
+      {
+        src: "Images/Marine Projects (3).jpg",
+        title: "Cable Tray & Deck Installation",
+        caption: "Marine Projects — Marine deck cable routing and structural support"
+      },
+      {
+        src: "Images/Marine Projects (4).jpg",
+        title: "Topside Module Fabrication",
+        caption: "Marine Projects — Offshore topside structural framing and alignment"
+      },
+      {
+        src: "Images/Marine Projects (5).jpg",
+        title: "Marine Piping & Commissioning",
+        caption: "Marine Projects — On-site marine piping and commissioning team"
+      },
+      {
+        src: "Images/Marine Projects (6).jpg",
+        title: "Port Yard Steelwork & Scaffolding",
+        caption: "Marine Projects — Port yard structural steelwork and staging"
+      },
+      {
+        src: "Images/Marine Projects (7).jpg",
+        title: "Marine Equipment Hoisting",
+        caption: "Marine Projects — Precision crane hoisting for marine enclosures"
+      },
+      {
+        src: "Images/Marine Projects (8).jpg",
+        title: "Site Supervision & Safety Check",
+        caption: "Marine Projects — Marine site engineering and QA/QC verification"
+      }
+    ],
+    solar: [
+      {
+        src: "Images/Banner.jpg",
+        title: "Utility-Scale Solar Array",
+        caption: "Solar Projects — High-capacity solar PV field layout and string wiring"
+      },
+      {
+        src: "Images/Section (1).jpg",
+        title: "Solar & Structural Engineering",
+        caption: "Solar Projects — Structural inspection and site execution"
+      },
+      {
+        src: "Images/Section (2).jpg",
+        title: "Solar Power Plant Commissioning",
+        caption: "Solar Projects — Testing, commissioning, and grid integration"
+      }
+    ],
+    other: [
+      {
+        src: "Images/Section (2).jpg",
+        title: "Industrial EPC & Infrastructure",
+        caption: "Other Projects — End-to-end engineering, procurement, and construction"
+      },
+      {
+        src: "Images/Section (1).jpg",
+        title: "Technical Consultation & Design",
+        caption: "Other Projects — System design, consultation, and operations support"
+      }
+    ]
+  };
+
+  const INITIAL_COUNT = 6;
+
+  const gridEl = document.getElementById("galleryBentoGrid");
+  const filterBtns = document.querySelectorAll(".gallery-filter-btn");
+  const loadMoreBtn = document.getElementById("galleryLoadMoreBtn");
+  const loadMoreLabel = loadMoreBtn ? loadMoreBtn.querySelector(".load-more-label") : null;
+
+  const lightboxEl = document.getElementById("projectLightbox");
+  const lightboxBackdrop = document.getElementById("lightboxBackdrop");
+  const lightboxImage = document.getElementById("lightboxImage");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxPagination = document.getElementById("lightboxPagination");
+  const lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+  const lightboxPrevBtn = document.getElementById("lightboxPrevBtn");
+  const lightboxNextBtn = document.getElementById("lightboxNextBtn");
+  const lightboxZoomInBtn = document.getElementById("lightboxZoomInBtn");
+  const lightboxZoomOutBtn = document.getElementById("lightboxZoomOutBtn");
+  const lightboxZoomReadout = document.getElementById("lightboxZoomReadout");
+
+  if (!gridEl || !filterBtns.length) return;
+
+  let activeCategory = "marine";
+  let visibleCount = INITIAL_COUNT;
+  let lightboxIndex = 0;
+  let zoomLevel = 1;
+
+  function getActiveItems() {
+    return galleryData[activeCategory] || [];
+  }
+
+  function updateLoadMoreButton() {
+    if (!loadMoreBtn || !loadMoreLabel) return;
+    const total = getActiveItems().length;
+    if (visibleCount >= total) {
+      loadMoreBtn.hidden = true;
+      loadMoreBtn.disabled = true;
+    } else {
+      loadMoreBtn.hidden = false;
+      loadMoreBtn.disabled = false;
+      loadMoreLabel.textContent = "Load More >";
+    }
+  }
+
+  function renderGallery() {
+    const items = getActiveItems().slice(0, visibleCount);
+    gridEl.innerHTML = "";
+
+    items.forEach((item, index) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "gallery-card";
+      card.setAttribute("data-slot", String(index));
+      card.setAttribute("data-tooltip", item.title);
+      card.setAttribute("aria-label", `${item.title} — Open in lightbox`);
+
+      const media = document.createElement("span");
+      media.className = "gallery-card-media";
+
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.title;
+      img.loading = "lazy";
+
+      media.appendChild(img);
+      card.appendChild(media);
+
+      card.addEventListener("click", () => openLightbox(index));
+      gridEl.appendChild(card);
+    });
+
+    updateLoadMoreButton();
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextCategory = btn.getAttribute("data-category");
+      if (!nextCategory || nextCategory === activeCategory) return;
+
+      activeCategory = nextCategory;
+      visibleCount = INITIAL_COUNT;
+
+      filterBtns.forEach((b) => {
+        const isSelected = b === btn;
+        b.classList.toggle("is-active", isSelected);
+        b.setAttribute("aria-selected", String(isSelected));
+      });
+
+      renderGallery();
+    });
+  });
+
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener("click", () => {
+      if (loadMoreBtn.disabled || loadMoreBtn.classList.contains("is-loading")) return;
+      loadMoreBtn.classList.add("is-loading");
+      loadMoreBtn.disabled = true;
+
+      window.setTimeout(() => {
+        visibleCount = getActiveItems().length;
+        loadMoreBtn.classList.remove("is-loading");
+        renderGallery();
+      }, 550);
+    });
+  }
+
+  /* Lightbox Controls */
+  function applyZoom() {
+    if (!lightboxImage) return;
+    lightboxImage.style.transform = `scale(${zoomLevel})`;
+    if (lightboxZoomReadout) {
+      lightboxZoomReadout.textContent = `${Math.round(zoomLevel * 100)}%`;
+    }
+  }
+
+  function updateLightboxSlide() {
+    const items = getActiveItems();
+    if (!items.length || !lightboxImage) return;
+
+    lightboxIndex = (lightboxIndex + items.length) % items.length;
+    const current = items[lightboxIndex];
+
+    zoomLevel = 1;
+    applyZoom();
+
+    lightboxImage.src = current.src;
+    lightboxImage.alt = current.title;
+
+    if (lightboxCaption) {
+      lightboxCaption.textContent = `${current.title} — ${current.caption}`;
+    }
+    if (lightboxPagination) {
+      lightboxPagination.textContent = `${lightboxIndex + 1} / ${items.length}`;
+    }
+  }
+
+  function openLightbox(index) {
+    if (!lightboxEl) return;
+    lightboxIndex = index;
+    updateLightboxSlide();
+    lightboxEl.classList.add("is-open");
+    lightboxEl.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    if (!lightboxEl) return;
+    lightboxEl.classList.remove("is-open");
+    lightboxEl.setAttribute("aria-hidden", "true");
+    zoomLevel = 1;
+    applyZoom();
+    document.body.style.overflow = "";
+  }
+
+  if (lightboxCloseBtn) lightboxCloseBtn.addEventListener("click", closeLightbox);
+  if (lightboxBackdrop) lightboxBackdrop.addEventListener("click", closeLightbox);
+
+  if (lightboxPrevBtn) {
+    lightboxPrevBtn.addEventListener("click", () => {
+      lightboxIndex -= 1;
+      updateLightboxSlide();
+    });
+  }
+
+  if (lightboxNextBtn) {
+    lightboxNextBtn.addEventListener("click", () => {
+      lightboxIndex += 1;
+      updateLightboxSlide();
+    });
+  }
+
+  if (lightboxZoomInBtn) {
+    lightboxZoomInBtn.addEventListener("click", () => {
+      zoomLevel = Math.min(3, Number((zoomLevel + 0.25).toFixed(2)));
+      applyZoom();
+    });
+  }
+
+  if (lightboxZoomOutBtn) {
+    lightboxZoomOutBtn.addEventListener("click", () => {
+      zoomLevel = Math.max(0.5, Number((zoomLevel - 0.25).toFixed(2)));
+      applyZoom();
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (!lightboxEl || !lightboxEl.classList.contains("is-open")) return;
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowLeft") {
+      lightboxIndex -= 1;
+      updateLightboxSlide();
+    }
+    if (event.key === "ArrowRight") {
+      lightboxIndex += 1;
+      updateLightboxSlide();
+    }
+  });
+
+  renderGallery();
+})();
